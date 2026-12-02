@@ -4,6 +4,24 @@
 /* HOME link affordance: move the complete entry, not just its text link. */
 .paired .section{cursor:pointer}
 
+/* Make the full invisible HOME section a link, while preserving inner article/player links. */
+.paired .section{position:relative}
+.paired .section h2>a,
+.paired .section h3>a{position:static}
+.paired .section h2>a::after,
+.paired .section h3>a::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+}
+.paired .section .recent,
+.paired .section .track-row{
+  position:relative;
+  z-index:2;
+}
+
+
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .doors .door{transition:transform .28s ease}
   .doors .door:hover{transform:translateY(6px)}
