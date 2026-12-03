@@ -20,8 +20,8 @@
 }
 
 /* The currently displayed language remains underlined regardless of pointer position. */
-html[lang="ja"] .switch a[lang="ja"],
-html[lang="en"] .switch a[lang="en"],
+html[data-current-language="ja"] .switch a[lang="ja"],
+html[data-current-language="en"] .switch a[lang="en"],
 .site-navigation-header .active-language,
 .site-navigation-header .active-lang,
 .site-navigation-header a[aria-current="page"],
