@@ -23,3 +23,8 @@
 - This rule applies to every other English text element, including headings, descriptions, navigation and links, labels, domain names, and footer text.
 - Do not use system-ui, Georgia, or another fallback as the intended English typeface. Keep the Adobe Caslon Pro font loading and apply the font consistently across English text, including on mobile breakpoints.
 - Japanese-language text may continue to use its designated Japanese font stack.
+
+## Navigation underline and language availability
+
+For the current authoritative rules on language-switch states, hover underlines, unavailable translations, color behavior, device behavior, and cross-page verification, read the latest section titled **「言語切り替え・ナビゲーションの下線表示（2026-12-03 確定・最新ルール）」** in `README.md` before changing OHLUCINDA navigation. That section supersedes older underline behavior descriptions in README.md. Do not reintroduce page-specific differences or color changes.
+
