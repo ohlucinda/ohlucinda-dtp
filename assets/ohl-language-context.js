@@ -9,6 +9,8 @@
   const homePage = p === '/' || p === '/en/';
   const langAt = (pathname) =>
     pathname === '/en/' || /\/en\/(?:$|[^/])/.test(pathname) ? 'en' : 'ja';
+  // Navigation state follows the actual page URL, not a browser-mutated HTML lang attribute.
+  document.documentElement.dataset.currentLanguage = langAt(p);
   function sectionAt(pathname) {
     if (pathname.startsWith('/anything-goes/')) return 'anything-goes';
     if (pathname.startsWith('/detour/')) return 'detour';
