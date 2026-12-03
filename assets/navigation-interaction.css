@@ -1,0 +1,38 @@
+/* OHLUCINDA shared navigation interaction rules.
+   Loaded after page-specific styles so every section uses the same underline behavior.
+   This file changes decoration only: no navigation color, geometry, typography or spacing. */
+
+:where(.switch, .site-navigation-header, .ohl-detour-nav, .ohl-books-nav, .months-nav, .language-nav) a[href]:hover {
+  color: inherit !important;
+  text-decoration: underline !important;
+  text-underline-offset: 5px !important;
+}
+
+/* The currently displayed language remains underlined regardless of pointer position. */
+html[lang="ja"] .switch a[lang="ja"],
+html[lang="en"] .switch a[lang="en"],
+.site-navigation-header .active-language,
+.site-navigation-header .active-lang,
+.site-navigation-header a[aria-current="page"],
+.ohl-detour-nav .selected,
+.ohl-books-nav .selected,
+.months-nav .selected,
+.language-nav .active-language,
+.language-nav .active-lang,
+.language-nav a[aria-current="page"] {
+  text-decoration: underline !important;
+  text-underline-offset: 5px !important;
+}
+
+/* A translation that does not exist is intentionally not an interactive link. */
+:where(.switch, .site-navigation-header, .ohl-detour-nav, .ohl-books-nav, .months-nav, .language-nav) .unavailable {
+  text-decoration: none !important;
+  cursor: default !important;
+  pointer-events: none !important;
+}
+
+/* Keep the disabled-language treatment unchanged, including on hover-capable devices. */
+:where(.switch, .site-navigation-header, .ohl-detour-nav, .ohl-books-nav, .months-nav, .language-nav) .unavailable:hover {
+  color: inherit !important;
+  text-decoration: none !important;
+}
