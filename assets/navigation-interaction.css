@@ -46,3 +46,21 @@ html[data-current-language="en"] .switch a[lang="en"],
   cursor: default !important;
   pointer-events: none !important;
 }
+
+
+/* Anything Goes has its own header and an in-page article viewer toolbar.
+   These selectors intentionally outrank the page-local "no underline" rules. */
+.top.site-navigation-header .language-nav a[href]:hover,
+.top.site-navigation-header > .home.home-return:hover {
+  color: inherit !important;
+  text-decoration: underline !important;
+  text-underline-offset: 5px !important;
+}
+
+.viewer .toolbar .langs button:hover,
+.viewer .toolbar #back:hover,
+.viewer .toolbar .viewer-home-return:hover {
+  color: inherit !important;
+  text-decoration: underline !important;
+  text-underline-offset: 5px !important;
+}
