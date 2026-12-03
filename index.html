@@ -64,13 +64,13 @@
   }
 }
 
-/* One authoritative HOME heading rule. Same metrics at every viewport. */
+/* One authoritative HOME heading rule. Match the lower section headings at every viewport. */
 .doors .door .eyebrow.home-heading,
 .paired .section h2.home-heading,
 .paired .section h3.home-heading,
 .paired .section.featured-track h3.home-heading{
   display:block;
-  font-size:24px!important;
+  font-size:clamp(22px,2.2vw,28px)!important;
   font-weight:700!important;
   line-height:1.5!important;
   letter-spacing:0!important;
