@@ -4,7 +4,7 @@ date: 2026-12-01
 permalink: /ainai-nano-wa-rika-no-hou/
 layout: default
 ---
-感覚そのものは、いつだって確かなもの。
+感覚は、いつだって確かなもの。
 
 ただ、言葉にしないだけで、一点の濁りもなくそこに"在る"。
 
