@@ -1,6 +1,6 @@
 /* OHLUCINDA shared navigation interaction rules.
    Loaded after page-specific styles so every section uses the same underline behavior.
-   This file changes decoration only: no navigation color, geometry, typography or spacing. */
+   This file changes decoration and language-specific font assignment only; it preserves navigation color, geometry, size and spacing. */
 
 /* Hovering any available navigation link adds an underline without changing its color. */
 .switch a[href]:hover,
