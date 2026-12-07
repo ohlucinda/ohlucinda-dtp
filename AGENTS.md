@@ -17,12 +17,17 @@
 
 各サイト固有の既存制作ルールも引き続き遵守する。
 
-## English typography rule — OHLUCINDA HOME
+## Authoritative typography rules — all OHLUCINDA pages
 
-- On both the Japanese and English OHLUCINDA HOME pages, all English-language text must use Adobe Caslon Pro, with exactly one exception: the top-level `OHLUCINDA` wordmark/title may use its separately specified display font.
-- This rule applies to every other English text element, including headings, descriptions, navigation and links, labels, domain names, and footer text.
-- Do not use system-ui, Georgia, or another fallback as the intended English typeface. Keep the Adobe Caslon Pro font loading and apply the font consistently across English text, including on mobile breakpoints.
-- Japanese-language text may continue to use its designated Japanese font stack.
+- Japanese text must use **Hiragino Mincho ProN only**.
+- English text must use **Adobe Caslon Pro only** (adobe-caslon-pro).
+- The sole typeface exception is **Jimbo Std Expanded**, used only for the top-level **OHLUCINDA** wordmark/title on OHLUCINDA HOME pages. It must not be used for any other logo, heading, navigation item, body text, or page element.
+- No other typeface, fallback family, generic serif/sans-serif family, or substitute is permitted. Do not add fallback fonts to font-family declarations. If the required font cannot be loaded or rendered, report the issue; do not substitute another typeface.
+- Apply the language-specific font to each text run, including mixed-language navigation, labels, links, headings, descriptions, domain names, and footer text. Japanese text remains Hiragino Mincho ProN; English text remains Adobe Caslon Pro.
+- Preserve all separately specified non-font properties. A font correction must not alter size, weight, line height, letter spacing, position, spacing, underline, or layout unless explicitly requested.
+- Before changing typography, inspect CSS loading order, selector specificity, !important, inline styles, language attributes, font loading, and the final computed rule for each affected element.
+- Do not force one font onto all descendants with broad selectors or blanket !important rules. Do not let a language-wide rule override the sole OHLUCINDA wordmark exception.
+- Verify both font loading and actual application to the intended elements. If browser-level verification is unavailable, state that it remains unverified.
 
 ## Navigation underline and language availability
 
