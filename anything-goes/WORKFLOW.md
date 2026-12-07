@@ -22,7 +22,7 @@
 - `Anything Goes`: 作品一覧へ戻るボタン。
 - `日本語 / English`: 同じ作品の言語切り替え。
 - `HOME`: OHLUCINDAのホームページに戻るリンク。最後（最右端）。
-- フォント: `'adobe-caslon-pro', Georgia, serif`、通常400、**14px、line-height: 1.5、letter-spacing: .02em**。原則、ナビ全要素で統一。
+- フォント: `Adobe Caslon Pro`、通常400、**14px、line-height: 1.5、letter-spacing: .02em**。原則、ナビ全要素で統一。
 - ナビ内の切り替えの間隔: デスクトップ `gap:9px`、幅560px以下 `gap:6px`。
 - `Anything Goes` と言語群の間隔: 20px、幅560px以下は12px。
 - HOMEの左側にも20px、幅560px以下は12pxの余白を設ける。ただしCSSの `order` とDOM順の両方を点検し、**HOMEと日本語がくっつくことを絶対に防ぐ**。
@@ -79,12 +79,12 @@ OHLUCINDA総合サイトの最新ルールは[../README.md](../README.md)に従�
 | 標準本文のサイズ | `clamp(15px, 1.35vw, 18px)` |
 | 標準本文の字間 | `letter-spacing: .035em` |
 
-**タイトルと本文のフォント候補列（日本語・英語、全作品共通）**:
-```css
-font-family: -apple-system, BlinkMacSystemFont,
-  "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
-```
-これは候補順であり、OSごとの字形が完全一致することを保証するものではない。標準本文はこのファミリーを継承し、タイトルにも同じファミリーを適用する。小画面用のメディアクエリでも、タイトルと本文の**フォント候補列・文字サイズを別値に上書きしない**。
+**タイトルと本文のフォント（日本語・英語）**:
+- 日本語：Hiragino Mincho ProNのみ。
+- 英語：Adobe Caslon Pro（adobe-caslon-pro）のみ。
+- 代替フォント、フォールバック、generic familyは指定しない。
+- Jimbo Std ExpandedはOHLUCINDA HOME最上位のワードマークだけに使用できる。Anything Goesの一覧・作品本文・ナビには使用しない。
+- 文字サイズと作品固有レイアウトは既存の指定を維持する。
 
 ### 本文レイアウトは作品ごとに自由
 
