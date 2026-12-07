@@ -45,7 +45,9 @@ OHLUCINDA
 
   
 <style id="ohl-approved-language-fonts">
-/* Language-specific typefaces. Mixed-language runs follow their own lang attribute. */
+/* Page language sets the default; explicitly labelled mixed-language runs use their own typeface. */
+html[lang="ja"] body{font-family:"Hiragino Mincho ProN"}
+html[lang="en"] body{font-family:"adobe-caslon-pro"}
 html[lang="ja"] body :lang(ja):not(.site-wordmark),html[lang="en"] body :lang(ja):not(.site-wordmark){font-family:"Hiragino Mincho ProN"}
 html[lang="ja"] body :lang(en):not(.site-wordmark),html[lang="en"] body :lang(en):not(.site-wordmark){font-family:"adobe-caslon-pro"}
 </style></head>
