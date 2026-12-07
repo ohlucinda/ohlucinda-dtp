@@ -29,18 +29,18 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
 .art{display:block;position:relative;aspect-ratio:1.52;background:linear-gradient(155deg,#ff3b9d 0%,#31ad63 100%);overflow:hidden;transition:filter .35s,transform .35s;box-shadow:0 13px 32px rgba(59,46,35,.09)}
 .art:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,.16),transparent 42%)}
 .work:hover .art{filter:saturate(1.07);transform:translateY(-3px)}
-.work-detail{display:flex;flex-direction:column;align-items:flex-start;gap:13px}.edition{font:10px "Hiragino Mincho ProN","Hiragino Mincho ProN";letter-spacing:.22em;color:#a59b93;text-transform:uppercase}
-.workname{font-size:clamp(21px,2.2vw,27px);font-weight:400;letter-spacing:.03em;line-height:1.35}.sub{font:italic 16px "Hiragino Mincho ProN","Hiragino Mincho ProN";color:#8a7e77}.description{font:12px/1.8 "Hiragino Mincho ProN","Hiragino Mincho ProN";letter-spacing:.015em;color:#766d67;max-width:320px}
-.enter{font:11px "Hiragino Mincho ProN","Hiragino Mincho ProN";letter-spacing:.16em;color:#5e554f;border-bottom:1px solid #bcb2ad;padding-bottom:8px;margin-top:22px;transition:padding .25s}.work:hover .enter{padding-left:8px}
-.foot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:30px;padding-top:22px;border-top:1px solid #e5e0d9;color:#9e948e;font:10px "Hiragino Mincho ProN","Hiragino Mincho ProN";letter-spacing:.14em}
+.work-detail{display:flex;flex-direction:column;align-items:flex-start;gap:13px}.edition{font:10px "Hiragino Mincho ProN";letter-spacing:.22em;color:#a59b93;text-transform:uppercase}
+.workname{font-size:clamp(21px,2.2vw,27px);font-weight:400;letter-spacing:.03em;line-height:1.35}.sub{font:italic 16px "Hiragino Mincho ProN";color:#8a7e77}.description{font:12px/1.8 "Hiragino Mincho ProN";letter-spacing:.015em;color:#766d67;max-width:320px}
+.enter{font:11px "Hiragino Mincho ProN";letter-spacing:.16em;color:#5e554f;border-bottom:1px solid #bcb2ad;padding-bottom:8px;margin-top:22px;transition:padding .25s}.work:hover .enter{padding-left:8px}
+.foot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:30px;padding-top:22px;border-top:1px solid #e5e0d9;color:#9e948e;font:10px "Hiragino Mincho ProN";letter-spacing:.14em}
 .viewer{position:fixed;inset:0;z-index:10;background:#faf9f6;display:none;flex-direction:column}.viewer.open{display:flex}.toolbar{min-height:60px;flex-shrink:0;background:#faf9f6;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(18px,4vw);border-bottom:1px solid #ddd;font-family:inherit;background:none;padding:9px 6px;font:inherit;font-size:13px}.toolbar .langs{display:flex;align-items:center;gap:12px}.toolbar .active{border-bottom:1px solid currentColor}.toolbar .inactive{color:#999}.viewer iframe{border:0;width:100%;height:100%;flex:1;background:#fff}
 @media(max-width:650px){.shell{padding:26px 7vw 48px}.heading{padding:64px 0 36px;display:block}.heading h1{font-size:clamp(25px,6vw,30px)}.heading .side{display:none}.heading .subtitle{margin-top:18px}.work{grid-template-columns:1fr;gap:28px;padding:28px 0 36px}.art{aspect-ratio:1.55}.work-detail{gap:10px}.workname{font-size:23px}.enter{margin-top:9px}.foot{margin-top:15px}.toolbar{min-height:54px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 
 /* Site-consistent interface typography; embedded artworks remain unchanged. */
 .top{font-family:inherit;font-size:15px;letter-spacing:0;align-items:baseline}
-.top .brand{font:400 clamp(25px,3vw,35px)/1.25 "Hiragino Mincho ProN","Hiragino Mincho ProN";letter-spacing:.02em}
-.top .home{font:400 15px/1.4 "Hiragino Mincho ProN","Hiragino Mincho ProN","Hiragino Mincho ProN";color:inherit;border-bottom:1px solid #999;padding-bottom:5px}
+.top .brand{font:400 clamp(25px,3vw,35px)/1.25 "Hiragino Mincho ProN";letter-spacing:.02em}
+.top .home{font:400 15px/1.4 "Hiragino Mincho ProN","Hiragino Mincho ProN";color:inherit;border-bottom:1px solid #999;padding-bottom:5px}
 .heading h1{font-family:inherit;font-size:clamp(28px,3.6vw,39px);letter-spacing:0;line-height:1.25}
 .heading .side,.edition,.sub,.description,.enter,.foot,.toolbar,.toolbar button{font-family:inherit;letter-spacing:0}
 .heading .side{font-size:14px}
@@ -52,7 +52,7 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
 @media(max-width:650px){.top .brand{font-size:26px}.top .home{font-size:14px}.heading h1{font-size:31px}.workname{font-size:23px}}
 
 /* HOME-standard top navigation and artwork language controls */
-.top .home{font:400 12px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN","Hiragino Mincho ProN";letter-spacing:.08em;padding:5px 4px;border-bottom:0}
+.top .home{font:400 12px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN";letter-spacing:.08em;padding:5px 4px;border-bottom:0}
 .toolbar .langs{gap:12px}.toolbar .langs button{font-size:12px;letter-spacing:.08em}
 @media(max-width:650px){.top .home,.toolbar .langs button{font-size:12px}}
 .top .home,.toolbar .langs button{font-size:14px;line-height:1.5}.toolbar .langs{gap:10px}
@@ -161,7 +161,7 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
 /* Match language navigation across OHLUCINDA pages. */
 .toolbar{padding:8px var(--home-navigation-edge);align-items:center}
 .toolbar .langs{display:flex;align-items:center;gap:9px}
-.toolbar .langs button,.toolbar .lang-separator,.toolbar #back{font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN","Hiragino Mincho ProN";letter-spacing:.02em}
+.toolbar .langs button,.toolbar .lang-separator,.toolbar #back{font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN";letter-spacing:.02em}
 .toolbar .langs button{padding:5px 0;border:0;border-bottom:1px solid transparent}
 .toolbar .langs button.active{color:#111;border-bottom-color:transparent;text-decoration:underline;text-underline-offset:5px}
 .toolbar .langs button.inactive{color:#111;border-bottom-color:transparent}
@@ -188,7 +188,7 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
   top:auto!important;
   margin-top:0!important;
   align-items:center!important;
-  font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN","Hiragino Mincho ProN"!important;
+  font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN"!important;
   letter-spacing:.02em!important;
 }
 .site-navigation-header .active-language,
@@ -247,7 +247,7 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
  display:flex!important;flex-flow:row nowrap!important;
  align-items:center!important;justify-content:flex-end!important;
  gap:9px!important;margin:0!important;padding:0!important;
- font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN","Hiragino Mincho ProN"!important;
+ font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN"!important;
  letter-spacing:.02em!important;white-space:nowrap!important;
 }
 .site-navigation-header .nav a,.site-navigation-header .nav span,
@@ -255,7 +255,7 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
 .site-navigation-header .topright a,.site-navigation-header .topright span,
 .site-navigation-header .language-nav a,.site-navigation-header .language-nav span,
 .site-navigation-header > .home{
- font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN","Hiragino Mincho ProN"!important;
+ font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN"!important;
  letter-spacing:.02em!important;white-space:nowrap!important;
  padding:0!important;
 }
@@ -281,13 +281,13 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
 .viewer .toolbar .langs{display:flex!important;align-items:center!important;gap:9px!important}
 .viewer .toolbar #back{margin-left:0!important;margin-right:20px!important;padding-right:0!important;order:0!important;flex:0 0 auto!important;color:#111!important}
 .viewer .toolbar .langs{order:1!important;flex:0 0 auto!important}
-.viewer .toolbar .langs button,.viewer .toolbar .lang-separator,.viewer .toolbar #back{font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN","Hiragino Mincho ProN"!important;letter-spacing:.02em!important}
+.viewer .toolbar .langs button,.viewer .toolbar .lang-separator,.viewer .toolbar #back{font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN"!important;letter-spacing:.02em!important}
 @media(max-width:560px){.viewer .toolbar .langs{gap:6px!important}.viewer .toolbar #back{margin-right:12px!important}}
 
-.viewer .toolbar .viewer-home-return{order:2!important;margin-left:20px!important;font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN","Hiragino Mincho ProN"!important;letter-spacing:.02em!important;text-decoration:none!important;white-space:nowrap!important;color:#111!important;flex:0 0 auto!important}
+.viewer .toolbar .viewer-home-return{order:2!important;margin-left:20px!important;font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN"!important;letter-spacing:.02em!important;text-decoration:none!important;white-space:nowrap!important;color:#111!important;flex:0 0 auto!important}
 @media(max-width:560px){.viewer .toolbar .viewer-home-return{margin-left:12px!important}}
 
-.viewer-footer{flex:0 0 auto;text-align:center;padding:12px 20px 16px;background:#faf9f6;color:#9e948e;font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN","Hiragino Mincho ProN";letter-spacing:0}
+.viewer-footer{flex:0 0 auto;text-align:center;padding:12px 20px 16px;background:#faf9f6;color:#9e948e;font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN";letter-spacing:0}
 /* Match the HOME navigation's vertical position without moving page content. */
 .top.site-navigation-header{margin-top:0!important;top:-23px!important}
 
@@ -299,7 +299,7 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
 .top.site-navigation-header .language-nav{
  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-end!important;
  gap:9px!important;margin:0!important;padding:0!important;
- font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN","Hiragino Mincho ProN"!important;letter-spacing:.02em!important;white-space:nowrap!important;
+ font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN"!important;letter-spacing:.02em!important;white-space:nowrap!important;
 }
 .top.site-navigation-header .language-nav > *{
  font:inherit!important;letter-spacing:inherit!important;white-space:nowrap!important;
@@ -313,7 +313,7 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
 .top.site-navigation-header .language-nav a:hover:not(.active-language){text-decoration:none!important}.top.site-navigation-header .language-nav .active-language,.top.site-navigation-header .language-nav a.active-language{text-decoration:underline!important;text-underline-offset:5px!important}
 .top.site-navigation-header > .home.home-return{
  display:block!important;flex:0 0 auto!important;margin:0 0 0 20px!important;padding:0!important;
- font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN","Hiragino Mincho ProN"!important;letter-spacing:.02em!important;
+ font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN"!important;letter-spacing:.02em!important;
  text-decoration:none!important;border:0!important;white-space:nowrap!important;color:#111!important;
 }
 @media(max-width:560px){
@@ -366,7 +366,7 @@ function show(l){
       :currentWork==='sheets-memory'
       ?(l==='ja'?'/anything-goes/sheets-memory/':'/anything-goes/sheets-memory/en/')
       :(l==='ja'?'/anything-goes/awa-no-imi/':'/anything-goes/awa-no-imi/en/');
-    renderArtwork('<!doctype html><html lang="'+l+'"><meta charset="utf-8"><body style="margin:0;background:#fff8ed;color:#544331;font:16px "Hiragino Mincho ProN","Hiragino Mincho ProN";padding:3rem">Loading artwork…</body></html>');
+    renderArtwork('<!doctype html><html lang="'+l+'"><meta charset="utf-8"><body style="margin:0;background:#fff8ed;color:#544331;font:16px "Hiragino Mincho ProN";padding:3rem">Loading artwork…</body></html>');
     if(!bubblesCache[url]){
       bubblesCache[url]=fetch(url).then(response=>{
         if(!response.ok)throw new Error('Artwork unavailable: '+response.status);
