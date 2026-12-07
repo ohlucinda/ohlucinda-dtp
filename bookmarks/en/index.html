@@ -269,8 +269,9 @@ body,.mast a,.back,h1,h2,.lead,.content,.desc,.source,.foot{font-family:"adobe-c
 main a:hover,main a:focus-visible{color:#E2D9B2;border-color:#E2D9B2}
 </style>
 <style id="ohl-approved-language-fonts">
-html[lang="ja"] body,html[lang="ja"] body :lang(ja),html[lang="en"] body :lang(ja){font-family:"Hiragino Mincho ProN"!important}
-html[lang="ja"] body :lang(en),html[lang="en"] body,html[lang="en"] body :lang(en){font-family:"adobe-caslon-pro"!important}
+/* Language-specific typefaces. Mixed-language runs follow their own lang attribute. */
+html[lang="ja"] body :lang(ja):not(.site-wordmark),html[lang="en"] body :lang(ja):not(.site-wordmark){font-family:"Hiragino Mincho ProN"}
+html[lang="ja"] body :lang(en):not(.site-wordmark),html[lang="en"] body :lang(en):not(.site-wordmark){font-family:"adobe-caslon-pro"}
 </style></head><body>
 <div class="wrap"><nav aria-label="Navigation" class="mast site-unified-header site-navigation-header"><div class="nav-right"><div class="ohl-language-group"><a class="back" href="/bookmarks/" lang="ja">日本語</a><span class="lang-sep"> / </span><span class="back active-lang">English</span></div><a class="back home-nav" href="/?lang=en" lang="en">HOME</a></div></nav>
 <header class="intro"><h1 lang="en">Bookmarks</h1><p class="lead">A collection of places and things connected to my work.</p></header>
