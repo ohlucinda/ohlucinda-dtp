@@ -69,8 +69,18 @@ body > main{max-width:1150px;padding:25px clamp(22px,5vw,76px) 95px;line-height:
 
 <nav class="months-nav" aria-label="サイトナビゲーション">
   <span class="langs"><span class="selected" lang="ja">日本語</span><span aria-hidden="true">/</span><span class="unavailable" lang="en">English</span></span>
-  <a class="home-link" href="/?lang=ja">HOME</a>
+  <a class="home-link" id="months-home-link" href="/?lang=ja">HOME</a>
 </nav>
+<script>
+(function(){
+  const params=new URLSearchParams(window.location.search);
+  const sourceLanguage=params.get('from_lang');
+  const home=document.getElementById('months-home-link');
+  if(home&&sourceLanguage==='en')home.href='/en/';
+  else if(home&&sourceLanguage==='ja')home.href='/?lang=ja';
+})();
+</script>
+
 <div class="months-hub">
   <header class="months-head">
     <p class="eyebrow">OHLUCINDA / JOURNAL</p>
