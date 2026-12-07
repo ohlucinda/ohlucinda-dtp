@@ -1,5 +1,12 @@
 # OHLUCINDA 言語・HOME遷移ルール
 
+## ナビゲーション表記（2026-12-08確定）
+- 日本語HOME・英語HOMEの最上部にある言語切替は、現在の表記・デザインを維持する。ここだけは例外。
+- それ以外のOHLUCINDA総合サイト内の全ページと作品ビューアーでは、言語切替を **Japanese / English** と表示する。
+- `Japanese` と `English` はどちらも `lang="en"` とし、Adobe Caslon Pro、14px、400、line-height 1.5、letter-spacing .02emを使う。
+- HOME・一覧・記事・ビューアーのナビゲーションは、HOMEの右端と縦位置を共通基準にする。独立サイトJe'm・Lyrics等は対象外。
+
+
 この文書は OHLUCINDA サイトの継続的な制作・修正時に守る仕様です。言語管理・ナビゲーションの現行ルールはこのREADMEを正本とする。
 
 ## 最優先原則（2026-10-21採用）：HOME・一覧・作品の言語を区別する
