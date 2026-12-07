@@ -602,3 +602,32 @@ html[lang] .post-nav [lang="en"] {
   padding:0!important;
   margin:0!important;
 }
+
+
+/* About and Anything Goes listing share the same shell geometry.
+   Anything Goes uses a centered 1100px shell with 6vw side padding;
+   mirror that exact content edge and its 23px top inset on About. */
+.frame > header.mast.site-navigation-header{
+  box-sizing:border-box!important;
+  position:absolute!important;
+  top:23px!important;
+  right:max(clamp(27px,6vw,92px),calc((100vw - 1100px)/2 + clamp(27px,6vw,92px)))!important;
+  bottom:auto!important;
+  left:auto!important;
+  transform:none!important;
+  width:auto!important;
+  height:21px!important;
+  min-height:21px!important;
+  margin:0!important;
+  padding:0!important;
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+}
+@media(max-width:650px){
+  .frame > header.mast.site-navigation-header{
+    top:23px!important;
+    right:7vw!important;
+  }
+}
