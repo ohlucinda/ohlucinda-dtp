@@ -1,370 +1,207 @@
-/* OHLUCINDA shared navigation interaction rules.
-   Loaded after page-specific styles so every section uses the same underline behavior.
-   This file changes decoration and language-specific font assignment only; it preserves navigation color, geometry, size and spacing. */
+/* OHLUCINDA navigation: one authoritative implementation.
+   Geometry follows the verified Months navigation and Anything Goes viewer.
+   Japanese and English typefaces are assigned by the existing language rules. */
 
-/* Hovering any available navigation link adds an underline without changing its color. */
-.switch a[href]:hover,
-.site-navigation-header a[href]:hover,
-.site-unified-header a[href]:hover,
-.site-navigation-header .nav a[href]:hover,
-.site-navigation-header .nav-right a[href]:hover,
-.site-unified-header .language-nav a[href]:hover,
-.top.site-navigation-header .language-nav a[href]:hover:not(.active-language),
-.ohl-detour-nav a[href]:hover,
-.ohl-books-nav a[href]:hover,
-.months-nav a[href]:hover,
-.language-nav a[href]:hover {
-  color: inherit !important;
-  text-decoration: underline !important;
-  text-underline-offset: 5px !important;
+/* Pointer hover is enabled only where a real hover pointer exists. */
+@media (hover: hover) and (pointer: fine) {
+  .switch a[href]:hover,
+  .site-navigation-header a[href]:hover,
+  .ohl-detour-nav a[href]:hover,
+  .ohl-books-nav a[href]:hover,
+  .months-nav a[href]:hover,
+  .language-nav a[href]:hover,
+  .viewer .toolbar button:hover,
+  .viewer .toolbar a[href]:hover {
+    color: inherit !important;
+    text-decoration: underline !important;
+    text-underline-offset: 5px !important;
+  }
 }
 
-/* The currently displayed language remains underlined regardless of pointer position. */
+/* The selected language stays underlined. */
 html[data-current-language="ja"] .switch a[lang="ja"],
 html[data-current-language="en"] .switch a[lang="en"],
 .site-navigation-header .active-language,
 .site-navigation-header .active-lang,
+.site-navigation-header .selected,
 .site-navigation-header a[aria-current="page"],
 .ohl-detour-nav .selected,
 .ohl-books-nav .selected,
 .months-nav .selected,
 .language-nav .active-language,
 .language-nav .active-lang,
-.language-nav a[aria-current="page"] {
+.language-nav a[aria-current="page"],
+.viewer .toolbar .langs button.active {
   text-decoration: underline !important;
   text-underline-offset: 5px !important;
 }
 
-/* A translation that does not exist is intentionally not an interactive link. */
+/* Unavailable translations are not links and never receive hover styling. */
 .switch .unavailable,
 .site-navigation-header .unavailable,
 .ohl-detour-nav .unavailable,
 .ohl-books-nav .unavailable,
 .months-nav .unavailable,
 .language-nav .unavailable {
+  color: #999 !important;
   text-decoration: none !important;
   cursor: default !important;
   pointer-events: none !important;
 }
 
-
-/* Anything Goes has its own header and an in-page article viewer toolbar.
-   These selectors intentionally outrank the page-local "no underline" rules. */
-.top.site-navigation-header .language-nav a[href]:hover,
-.top.site-navigation-header > .home.home-return:hover {
-  color: inherit !important;
-  text-decoration: underline !important;
-  text-underline-offset: 5px !important;
-}
-
-.viewer .toolbar .langs button:hover,
-.viewer .toolbar #back:hover,
-.viewer .toolbar .viewer-home-return:hover {
-  color: inherit !important;
-  text-decoration: underline !important;
-  text-underline-offset: 5px !important;
-}
-
-
-/* Typography only: preserve every established navigation dimension and interaction. */
+/* Language-aware navigation fonts: only the two approved typefaces. */
 html[lang] .switch [lang="ja"],
 html[lang] .site-navigation-header [lang="ja"],
-html[lang] .site-unified-header [lang="ja"],
 html[lang] .ohl-detour-nav [lang="ja"],
 html[lang] .ohl-books-nav [lang="ja"],
 html[lang] .months-nav [lang="ja"],
 html[lang] .language-nav [lang="ja"],
-html[lang] .toolbar [lang="ja"],
-html[lang] .post-nav [lang="ja"] {
+html[lang] .toolbar [lang="ja"] {
   font-family: "Hiragino Mincho ProN" !important;
 }
 html[lang] .switch [lang="en"],
 html[lang] .site-navigation-header [lang="en"],
-html[lang] .site-unified-header [lang="en"],
 html[lang] .ohl-detour-nav [lang="en"],
 html[lang] .ohl-books-nav [lang="en"],
 html[lang] .months-nav [lang="en"],
 html[lang] .language-nav [lang="en"],
-html[lang] .toolbar [lang="en"],
-html[lang] .post-nav [lang="en"] {
+html[lang] .toolbar [lang="en"] {
   font-family: "adobe-caslon-pro" !important;
 }
 
+/* Separators belong to the English navigation labels. */
+.site-navigation-header .lang-separator,
+.site-navigation-header .lang-sep,
+.site-navigation-header .ohl-language-group > span:not([lang]),
+.ohl-detour-nav .lang-separator,
+.ohl-detour-nav .ohl-language-group > span:not([lang]),
+.ohl-books-nav .ohl-language-group > span:not([lang]),
+.months-nav .langs > span:not([lang]),
+.viewer .toolbar .lang-separator {
+  font-family: "adobe-caslon-pro" !important;
+}
 
-/* Unified navigation geometry for every OHLUCINDA section.
-   Keep the HOME reference edge, vertical baseline and typography across page types. */
-:root{
-  --ohl-nav-edge:clamp(22px,5vw,76px);
-  --ohl-brand-height:calc(clamp(26px,3.1vw,41px) * 1.2);
-}
-@media(max-width:800px){:root{--ohl-nav-edge:clamp(18px,4vw,32px)}}
-@media(max-width:640px){:root{--ohl-nav-edge:20px}}
-
-.site-navigation-header,
-.ohl-detour-nav,
-.ohl-books-nav,
-.months-nav{
-  box-sizing:border-box!important;
-  position:relative!important;
-  left:50%!important;
-  top:-30px!important;
-  transform:translateX(-50%)!important;
-  width:calc(min(100vw,1190px) - 2 * var(--ohl-nav-edge))!important;
-  max-width:none!important;
-  height:calc(53px + var(--ohl-brand-height))!important;
-  min-height:0!important;
-  margin:0!important;
-  padding:30px 0 23px!important;
-  display:flex!important;
-  flex-flow:row nowrap!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-  gap:0!important;
-  border:0!important;
-  background:transparent!important;
-  color:#111!important;
-  -webkit-font-smoothing:auto!important;
-  font:400 14px/1.5 'adobe-caslon-pro'!important;
-  letter-spacing:.02em!important;
-}
-.site-navigation-header .nav,
-.site-navigation-header .nav-right,
-.site-navigation-header .topright,
-.site-navigation-header .language-nav,
-.site-navigation-header > .home,
-.ohl-detour-nav .ohl-language-group,
-.ohl-books-nav .ohl-language-group,
-.months-nav .langs{
-  display:flex!important;
-  flex-flow:row nowrap!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-  gap:9px!important;
-  margin:0!important;
-  padding:0!important;
-  font:400 14px/1.5 'adobe-caslon-pro'!important;
-  letter-spacing:.02em!important;
-  white-space:nowrap!important;
-}
-.site-navigation-header .nav a,.site-navigation-header .nav span,
-.site-navigation-header .nav-right a,.site-navigation-header .nav-right span,
-.site-navigation-header .topright a,.site-navigation-header .topright span,
-.site-navigation-header .language-nav a,.site-navigation-header .language-nav span,
-.site-navigation-header > .home,
-.ohl-detour-nav .return,.ohl-detour-nav .home-return,
-.ohl-books-nav .home-return,.months-nav .home-link,
-.ohl-detour-nav .ohl-language-group a,.ohl-detour-nav .ohl-language-group span,
-.ohl-books-nav .ohl-language-group a,.ohl-books-nav .ohl-language-group span,
-.months-nav .langs a,.months-nav .langs span{
-  position:static!important;
-  top:auto!important;
-  margin-top:0!important;
-  padding:0!important;
-  font:400 14px/1.5 'adobe-caslon-pro'!important;
-  letter-spacing:.02em!important;
-  white-space:nowrap!important;
-  color:#111!important;
-}
-.site-navigation-header .home-return,.site-navigation-header .home-nav,
+/* HOME is an English navigation label, even on Japanese pages. */
+.site-navigation-header .home-return,
+.site-navigation-header .home-nav,
 .site-navigation-header #jem-home-link,
-.ohl-detour-nav .home-return,.ohl-books-nav .home-return,
-.months-nav .home-link{margin-left:20px!important}
-.ohl-detour-nav .return{margin-right:20px!important}
-.site-navigation-header .active-language,.site-navigation-header .active-lang,
-.ohl-detour-nav .selected,.ohl-books-nav .selected,.months-nav .selected{
-  text-decoration:underline!important;
-  text-underline-offset:5px!important;
-  font-weight:400!important;
-}
-.ohl-detour-nav .unavailable,.ohl-books-nav .unavailable,.months-nav .unavailable{
-  color:#999!important;
-  pointer-events:none!important;
-}
-@media(max-width:560px){
-  .site-navigation-header .nav,.site-navigation-header .nav-right,
-  .site-navigation-header .topright,.site-navigation-header .language-nav,
-  .ohl-detour-nav .ohl-language-group,.ohl-books-nav .ohl-language-group,
-  .months-nav .langs{gap:6px!important}
-  .site-navigation-header .home-return,.site-navigation-header .home-nav,
-  .site-navigation-header #jem-home-link,.ohl-detour-nav .home-return,
-  .ohl-books-nav .home-return,.months-nav .home-link{margin-left:12px!important}
-  .ohl-detour-nav .return{margin-right:12px!important}
+.ohl-detour-nav .home-return,
+.ohl-books-nav .home-return,
+.months-nav .home-link,
+.viewer .toolbar .viewer-home-return {
+  font-family: "adobe-caslon-pro" !important;
 }
 
-
-/* The open Anything Goes viewer uses the same right edge and vertical text line
-   as the section navigation. Keep the toolbar's overall height unchanged. */
-.viewer .toolbar{
-  padding-top:36px!important;
-  padding-bottom:17px!important;
-  -webkit-font-smoothing:auto!important;
+/* Verified reference geometry shared by Months and the article viewer. */
+:root {
+  --ohl-nav-edge: clamp(22px, 5vw, 76px);
+  --ohl-nav-line-top: calc(30px + (clamp(26px, 3.1vw, 41px) * 1.5 - 21px) / 2);
+  --ohl-shell-top-inset: 36px;
 }
-.viewer .toolbar .langs{
-  gap:9px!important;
-  align-items:center!important;
+@media (max-width: 800px) {
+  :root { --ohl-nav-edge: clamp(18px, 4vw, 32px); }
 }
-.viewer .toolbar .langs button,
-.viewer .toolbar .langs .lang-separator,
-.viewer .toolbar #back,
-.viewer .toolbar .viewer-home-return{
-  color:#111!important;
-  font:400 14px/1.5 'adobe-caslon-pro'!important;
-  letter-spacing:.02em!important;
-  white-space:nowrap!important;
-}
-.viewer .toolbar .langs button.active{
-  border:0!important;
-  text-decoration:underline!important;
-  text-underline-offset:5px!important;
-}
-@media(max-width:560px){
-  .viewer .toolbar .langs{gap:6px!important}
-}
-
-
-/* Keep the language group and the HOME/back-link spacing separate. */
-.site-navigation-header .nav,
-.site-navigation-header .nav-right,
-.site-navigation-header .topright{gap:0!important}
-.site-navigation-header .ohl-language-group{display:flex!important;align-items:center!important;gap:9px!important}
-@media(max-width:560px){
-  .site-navigation-header .ohl-language-group{gap:6px!important}
-}
-
-
-/* Match the HOME header's smaller-screen baseline as well. */
-@media(max-width:560px){
-  .site-navigation-header,.ohl-detour-nav,.ohl-books-nav,.months-nav{
-    top:-26px!important;
-    height:58px!important;
-    padding:31px 0 4px!important;
-  }
-  .viewer .toolbar{
-    padding-top:31px!important;
-    padding-bottom:4px!important;
+@media (max-width: 640px) {
+  :root {
+    --ohl-nav-edge: 20px;
+    --ohl-nav-line-top: calc(23px + (27px * 1.5 - 21px) / 2);
+    --ohl-shell-top-inset: 26px;
   }
 }
 
-
-/* Months keeps its absolute, out-of-flow placement while sharing the HOME line. */
-.months-nav{
-  position:absolute!important;
-  left:50%!important;
-  top:calc(30px + (clamp(26px,3.1vw,41px) * 1.5 - 21px)/2)!important;
-  transform:translateX(-50%)!important;
-  width:calc(min(100vw,1190px) - 2 * var(--ohl-nav-edge))!important;
-  height:auto!important;
-  min-height:0!important;
-  padding:0!important;
-  margin:0!important;
-}
-@media(max-width:560px){
-  .months-nav{
-    top:calc(23px + (27px * 1.5 - 21px)/2)!important;
-  }
-}
-
-
-/* Per-layout offsets account for each page's own top padding without changing
-   the shared HOME-aligned navigation line or moving main content. */
-.site-navigation-header{top:6px!important}
-.shell > .site-navigation-header{top:-30px!important}
-.frame > .site-navigation-header,.wrap > .site-navigation-header{top:6px!important}
-
-.ohl-detour-nav,.ohl-books-nav{
-  position:absolute!important;
-  left:50%!important;
-  top:calc(30px + (clamp(26px,3.1vw,41px) * 1.5 - 21px)/2)!important;
-  transform:translateX(-50%)!important;
-  width:calc(min(100vw,1190px) - 2 * var(--ohl-nav-edge))!important;
-  height:auto!important;
-  min-height:0!important;
-  padding:0!important;
-  margin:0!important;
-}
-@media(max-width:560px){
-  .site-navigation-header{top:1px!important}
-  .shell > .site-navigation-header{top:-26px!important}
-  .frame > .site-navigation-header,.wrap > .site-navigation-header{top:1px!important}
-  .ohl-detour-nav,.ohl-books-nav{
-    top:calc(23px + (27px * 1.5 - 21px)/2)!important;
-  }
-}
-
-
-/* FINAL SHARED NAVIGATION GEOMETRY
-   The OHLUCINDA HOME header is the measuring reference:
-   same viewport right edge, same text line top, same type scale and gaps.
-   All section headers are positioned independently of their content wrappers. */
-:root{
-  --ohl-nav-edge:clamp(22px,5vw,76px);
-  --ohl-nav-line-top:calc(30px + (clamp(26px,3.1vw,41px) * 1.5 - 21px)/2);
-}
-@media(max-width:800px){
-  :root{--ohl-nav-edge:clamp(18px,4vw,32px)}
-}
-@media(max-width:640px){
-  :root{
-    --ohl-nav-edge:20px;
-    --ohl-nav-line-top:calc(23px + (27px * 1.5 - 21px)/2);
-  }
-}
+/* Section-page navigation uses the verified Months right edge and text line. */
 .site-navigation-header,
 .ohl-detour-nav,
 .ohl-books-nav,
-.months-nav{
-  box-sizing:border-box!important;
-  position:absolute!important;
-  top:var(--ohl-nav-line-top)!important;
-  right:max(var(--ohl-nav-edge),calc((100vw - 1190px)/2 + var(--ohl-nav-edge)))!important;
-  left:auto!important;
-  transform:none!important;
-  width:auto!important;
-  max-width:none!important;
-  height:auto!important;
-  min-height:0!important;
-  margin:0!important;
-  padding:0!important;
-  display:flex!important;
-  flex-flow:row nowrap!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-  gap:0!important;
-  border:0!important;
-  background:transparent!important;
-  white-space:nowrap!important;
+.months-nav {
+  box-sizing: border-box !important;
+  position: absolute !important;
+  top: var(--ohl-nav-line-top) !important;
+  right: max(var(--ohl-nav-edge), calc((100vw - 1190px) / 2 + var(--ohl-nav-edge))) !important;
+  left: auto !important;
+  transform: none !important;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  white-space: nowrap !important;
+  color: #111 !important;
 }
+
+/* Anything Goes listing header remains in document flow, without shifting content. */
+.shell > header.top.site-navigation-header {
+  box-sizing: border-box !important;
+  position: relative !important;
+  top: calc(var(--ohl-nav-line-top) - var(--ohl-shell-top-inset)) !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: 100vw !important;
+  max-width: none !important;
+  height: 21px !important;
+  min-height: 21px !important;
+  margin: 0 !important;
+  padding: 0 var(--ohl-nav-edge) 0 0 !important;
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 0 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 1 !important;
+}
+
+/* Inner language groups and HOME spacing. */
 .site-navigation-header .nav,
 .site-navigation-header .nav-right,
 .site-navigation-header .topright,
-.site-navigation-header .language-nav{
-  position:static!important;
-  display:flex!important;
-  flex-flow:row nowrap!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-  gap:0!important;
-  margin:0!important;
-  padding:0!important;
-  white-space:nowrap!important;
-}
-.site-navigation-header .ohl-language-group,
-.site-navigation-header .language-nav,
-.site-navigation-header .nav-right,
-.site-navigation-header .topright,
-.ohl-detour-nav .ohl-language-group,
-.ohl-books-nav .ohl-language-group,
-.months-nav .langs{
-  gap:9px!important;
+.site-navigation-header .language-nav {
+  position: static !important;
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
 }
 .site-navigation-header .home-return,
 .site-navigation-header .home-nav,
 .site-navigation-header #jem-home-link,
 .ohl-detour-nav .home-return,
 .ohl-books-nav .home-return,
-.months-nav .home-link{
-  margin-left:20px!important;
+.months-nav .home-link {
+  position: static !important;
+  margin: 0 0 0 20px !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
 }
+.ohl-detour-nav .return { margin: 0 20px 0 0 !important; }
+.site-navigation-header .language-nav,
+.site-navigation-header .ohl-language-group,
+.ohl-detour-nav .ohl-language-group,
+.ohl-books-nav .ohl-language-group,
+.months-nav .langs {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  gap: 9px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+}
+.site-navigation-header > .home,
 .site-navigation-header .nav a,
 .site-navigation-header .nav span,
 .site-navigation-header .nav-right a,
@@ -373,261 +210,100 @@ html[lang] .post-nav [lang="en"] {
 .site-navigation-header .topright span,
 .site-navigation-header .language-nav a,
 .site-navigation-header .language-nav span,
-.site-navigation-header > .home,
+.site-navigation-header .ohl-language-group a,
+.site-navigation-header .ohl-language-group span,
 .ohl-detour-nav a,
 .ohl-detour-nav span,
 .ohl-books-nav a,
 .ohl-books-nav span,
 .months-nav a,
-.months-nav span{
-  position:static!important;
-  top:auto!important;
-  margin-top:0!important;
-  padding:0!important;
-  line-height:1.5!important;
-  white-space:nowrap!important;
+.months-nav span {
+  position: static !important;
+  top: auto !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  letter-spacing: .02em !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  color: #111 !important;
 }
-.site-navigation-header .active-language,
-.site-navigation-header .active-lang,
-.site-navigation-header a[aria-current="page"],
-.ohl-detour-nav .selected,
-.ohl-books-nav .selected,
-.months-nav .selected{
-  text-underline-offset:5px!important;
-}
-@media(max-width:640px){
-  .site-navigation-header .ohl-language-group,
+@media (max-width: 640px) {
   .site-navigation-header .language-nav,
-  .site-navigation-header .nav-right,
-  .site-navigation-header .topright,
+  .site-navigation-header .ohl-language-group,
   .ohl-detour-nav .ohl-language-group,
   .ohl-books-nav .ohl-language-group,
-  .months-nav .langs{gap:6px!important}
+  .months-nav .langs { gap: 6px !important; }
   .site-navigation-header .home-return,
   .site-navigation-header .home-nav,
   .site-navigation-header #jem-home-link,
   .ohl-detour-nav .home-return,
   .ohl-books-nav .home-return,
-  .months-nav .home-link{margin-left:12px!important}
+  .months-nav .home-link { margin-left: 12px !important; }
+  .ohl-detour-nav .return { margin-right: 12px !important; }
 }
 
-/* Anything Goes article toolbar: its text line sits on the exact same
-   horizontal and vertical coordinates as the HOME language switch. */
-.viewer .toolbar{
-  box-sizing:border-box!important;
-  position:relative!important;
-  display:flex!important;
-  flex:0 0 auto!important;
-  justify-content:flex-end!important;
-  align-items:flex-start!important;
-  gap:0!important;
-  width:100%!important;
-  height:calc(30px + clamp(26px,3.1vw,41px)*1.5)!important;
-  min-height:0!important;
-  padding:var(--ohl-nav-line-top) max(var(--ohl-nav-edge),calc((100vw - 1190px)/2 + var(--ohl-nav-edge))) 0 0!important;
-  border-bottom:1px solid #ddd!important;
-  -webkit-font-smoothing:auto!important;
+/* Anything Goes article toolbar: preserve the verified viewer arrangement. */
+.viewer .toolbar {
+  box-sizing: border-box !important;
+  position: relative !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  justify-content: flex-end !important;
+  align-items: flex-start !important;
+  gap: 0 !important;
+  width: 100% !important;
+  height: calc(30px + clamp(26px, 3.1vw, 41px) * 1.5) !important;
+  min-height: 0 !important;
+  padding: var(--ohl-nav-line-top) max(var(--ohl-nav-edge), calc((100vw - 1190px) / 2 + var(--ohl-nav-edge))) 0 0 !important;
+  border-bottom: 1px solid #ddd !important;
+  -webkit-font-smoothing: auto !important;
 }
 .viewer .toolbar button,
 .viewer .toolbar #back,
 .viewer .toolbar .viewer-home-return,
 .viewer .toolbar .langs button,
-.viewer .toolbar .langs .lang-separator{
-  box-sizing:border-box!important;
-  display:inline-block!important;
-  flex:0 0 auto!important;
-  margin-top:0!important;
-  padding:0!important;
-  line-height:1.5!important;
-  vertical-align:top!important;
+.viewer .toolbar .langs .lang-separator {
+  box-sizing: border-box !important;
+  display: inline-block !important;
+  flex: 0 0 auto !important;
+  margin-top: 0 !important;
+  padding: 0 !important;
+  line-height: 1.5 !important;
+  vertical-align: top !important;
+  color: #111 !important;
+  border: 0 !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  letter-spacing: .02em !important;
+  white-space: nowrap !important;
 }
-.viewer .toolbar .langs{
-  display:flex!important;
-  flex:0 0 auto!important;
-  align-items:center!important;
-  gap:9px!important;
-  margin:0!important;
-  padding:0!important;
+.viewer .toolbar .langs {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 9px !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
-.viewer .toolbar #back{margin-right:20px!important}
-.viewer .toolbar .viewer-home-return{margin-left:20px!important}
-@media(max-width:640px){
-  .viewer .toolbar{
-    height:63.5px!important;
-    padding-top:var(--ohl-nav-line-top)!important;
+.viewer .toolbar #back { margin-right: 20px !important; }
+.viewer .toolbar .viewer-home-return { margin-left: 20px !important; }
+.viewer .toolbar .langs button.active {
+  color: #111 !important;
+  border: 0 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 5px !important;
+}
+.viewer .toolbar .langs button.inactive { color: #111 !important; }
+@media (max-width: 640px) {
+  .viewer .toolbar {
+    height: 63.5px !important;
+    padding-top: var(--ohl-nav-line-top) !important;
   }
-  .viewer .toolbar .langs{gap:6px!important}
-  .viewer .toolbar #back{margin-right:12px!important}
-  .viewer .toolbar .viewer-home-return{margin-left:12px!important}
-}
-
-
-/* Correct the section-page header anchors. Older per-page offsets had
-   higher selector specificity and were overriding the shared rule above.
-   Anchor the full-width header to the viewport, using HOME's actual line. */
-:root{
-  --ohl-home-edge:clamp(22px,5vw,76px);
-  --ohl-home-line:calc(30px + (clamp(26px,3.1vw,41px) * 1.5 - 21px)/2);
-}
-@media(max-width:800px){
-  :root{--ohl-home-edge:clamp(18px,4vw,32px)}
-}
-@media(max-width:640px){
-  :root{
-    --ohl-home-edge:20px;
-    --ohl-home-line:calc(23px + (27px * 1.5 - 21px)/2);
-  }
-}
-.frame > header.site-navigation-header,
-.wrap > nav.site-unified-header.site-navigation-header{
-  box-sizing:border-box!important;
-  position:absolute!important;
-  top:var(--ohl-home-line)!important;
-  left:50%!important;
-  right:auto!important;
-  transform:translateX(-50%)!important;
-  width:100vw!important;
-  max-width:none!important;
-  height:21px!important;
-  min-height:0!important;
-  margin:0!important;
-  padding:0 var(--ohl-home-edge) 0 0!important;
-  display:flex!important;
-  flex-flow:row nowrap!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-  gap:0!important;
-  border:0!important;
-  background:transparent!important;
-}
-.frame > header.site-navigation-header > .nav,
-.wrap > nav.site-unified-header.site-navigation-header > .nav-right{
-  position:static!important;
-  top:auto!important;
-  left:auto!important;
-  right:auto!important;
-  transform:none!important;
-  display:flex!important;
-  flex-flow:row nowrap!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-  gap:0!important;
-  margin:0!important;
-  padding:0!important;
-  white-space:nowrap!important;
-}
-.frame > header.site-navigation-header .ohl-language-group,
-.wrap > nav.site-unified-header.site-navigation-header .ohl-language-group{
-  display:flex!important;
-  flex-flow:row nowrap!important;
-  align-items:center!important;
-  gap:9px!important;
-  margin:0!important;
-  padding:0!important;
-  white-space:nowrap!important;
-}
-.frame > header.site-navigation-header .home-return,
-.wrap > nav.site-unified-header.site-navigation-header .home-nav{
-  margin:0 0 0 20px!important;
-  padding:0!important;
-}
-@media(max-width:640px){
-  .frame > header.site-navigation-header .ohl-language-group,
-  .wrap > nav.site-unified-header.site-navigation-header .ohl-language-group{gap:6px!important}
-  .frame > header.site-navigation-header .home-return,
-  .wrap > nav.site-unified-header.site-navigation-header .home-nav{margin-left:12px!important}
-}
-
-
-/* Anything Goes listing header: keep it in the shell's normal layout.
-   The previous absolute viewport anchor displaced this header above the
-   visible page. The shell already supplies the HOME-aligned content edge. */
-.shell > header.top.site-navigation-header{
-  box-sizing:border-box!important;
-  position:relative!important;
-  top:auto!important;
-  right:auto!important;
-  bottom:auto!important;
-  left:auto!important;
-  transform:none!important;
-  width:100%!important;
-  max-width:none!important;
-  height:21px!important;
-  min-height:21px!important;
-  margin:0!important;
-  padding:0!important;
-  display:flex!important;
-  flex-flow:row nowrap!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-  gap:0!important;
-  visibility:visible!important;
-  opacity:1!important;
-  z-index:1!important;
-}
-.shell > header.top.site-navigation-header .language-nav{
-  position:static!important;
-  display:flex!important;
-  flex-flow:row nowrap!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-  gap:9px!important;
-  margin:0!important;
-  padding:0!important;
-  white-space:nowrap!important;
-}
-.shell > header.top.site-navigation-header > .home.home-return{
-  position:static!important;
-  display:inline-block!important;
-  margin:0 0 0 20px!important;
-  padding:0!important;
-  white-space:nowrap!important;
-}
-@media(max-width:650px){
-  .shell > header.top.site-navigation-header .language-nav{gap:6px!important}
-  .shell > header.top.site-navigation-header > .home.home-return{margin-left:12px!important}
-}
-
-
-/* Bookmarks navigation uses the same centered 1190px content boundary
-   as Months, not the viewport edge. */
-.wrap > nav.site-unified-header.site-navigation-header{
-  position:absolute!important;
-  top:var(--ohl-nav-line-top)!important;
-  right:max(var(--ohl-nav-edge),calc((100vw - 1190px)/2 + var(--ohl-nav-edge)))!important;
-  left:auto!important;
-  transform:none!important;
-  width:auto!important;
-  height:21px!important;
-  padding:0!important;
-  margin:0!important;
-}
-
-
-/* About and Anything Goes listing share the same shell geometry.
-   Anything Goes uses a centered 1100px shell with 6vw side padding;
-   mirror that exact content edge and its 23px top inset on About. */
-.frame > header.mast.site-navigation-header{
-  box-sizing:border-box!important;
-  position:absolute!important;
-  top:23px!important;
-  right:max(clamp(27px,6vw,92px),calc((100vw - 1100px)/2 + clamp(27px,6vw,92px)))!important;
-  bottom:auto!important;
-  left:auto!important;
-  transform:none!important;
-  width:auto!important;
-  height:21px!important;
-  min-height:21px!important;
-  margin:0!important;
-  padding:0!important;
-  display:flex!important;
-  flex-flow:row nowrap!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-}
-@media(max-width:650px){
-  .frame > header.mast.site-navigation-header{
-    top:23px!important;
-    right:7vw!important;
-  }
+  .viewer .toolbar .langs { gap: 6px !important; }
+  .viewer .toolbar #back { margin-right: 12px !important; }
+  .viewer .toolbar .viewer-home-return { margin-left: 12px !important; }
 }
