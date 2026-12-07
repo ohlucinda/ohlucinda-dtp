@@ -537,3 +537,53 @@ html[lang] .post-nav [lang="en"] {
   .frame > header.site-navigation-header .home-return,
   .wrap > nav.site-unified-header.site-navigation-header .home-nav{margin-left:12px!important}
 }
+
+
+/* Anything Goes listing header: keep it in the shell's normal layout.
+   The previous absolute viewport anchor displaced this header above the
+   visible page. The shell already supplies the HOME-aligned content edge. */
+.shell > header.top.site-navigation-header{
+  box-sizing:border-box!important;
+  position:relative!important;
+  top:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  left:auto!important;
+  transform:none!important;
+  width:100%!important;
+  max-width:none!important;
+  height:21px!important;
+  min-height:21px!important;
+  margin:0!important;
+  padding:0!important;
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:0!important;
+  visibility:visible!important;
+  opacity:1!important;
+  z-index:1!important;
+}
+.shell > header.top.site-navigation-header .language-nav{
+  position:static!important;
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:9px!important;
+  margin:0!important;
+  padding:0!important;
+  white-space:nowrap!important;
+}
+.shell > header.top.site-navigation-header > .home.home-return{
+  position:static!important;
+  display:inline-block!important;
+  margin:0 0 0 20px!important;
+  padding:0!important;
+  white-space:nowrap!important;
+}
+@media(max-width:650px){
+  .shell > header.top.site-navigation-header .language-nav{gap:6px!important}
+  .shell > header.top.site-navigation-header > .home.home-return{margin-left:12px!important}
+}
