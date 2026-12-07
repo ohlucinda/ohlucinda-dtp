@@ -161,7 +161,7 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
 /* Match language navigation across OHLUCINDA pages. */
 .toolbar{padding:8px var(--home-navigation-edge);align-items:center}
 .toolbar .langs{display:flex;align-items:center;gap:9px}
-.toolbar .langs button,.toolbar .lang-separator,.toolbar #back{font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN";letter-spacing:.02em}
+.toolbar .langs button,.toolbar .lang-separator,.toolbar #back{font-family:inherit;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:.02em}
 .toolbar .langs button{padding:5px 0;border:0;border-bottom:1px solid transparent}
 .toolbar .langs button.active{color:#111;border-bottom-color:transparent;text-decoration:underline;text-underline-offset:5px}
 .toolbar .langs button.inactive{color:#111;border-bottom-color:transparent}
@@ -281,13 +281,13 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
 .viewer .toolbar .langs{display:flex!important;align-items:center!important;gap:9px!important}
 .viewer .toolbar #back{margin-left:0!important;margin-right:20px!important;padding-right:0!important;order:0!important;flex:0 0 auto!important;color:#111!important}
 .viewer .toolbar .langs{order:1!important;flex:0 0 auto!important}
-.viewer .toolbar .langs button,.viewer .toolbar .lang-separator,.viewer .toolbar #back{font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN"!important;letter-spacing:.02em!important}
+.viewer .toolbar .langs button,.viewer .toolbar .lang-separator,.viewer .toolbar #back{font-family:inherit!important;font-size:14px!important;font-weight:400!important;line-height:1.5!important;letter-spacing:.02em!important}
 @media(max-width:560px){.viewer .toolbar .langs{gap:6px!important}.viewer .toolbar #back{margin-right:12px!important}}
 
-.viewer .toolbar .viewer-home-return{order:2!important;margin-left:20px!important;font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN"!important;letter-spacing:.02em!important;text-decoration:none!important;white-space:nowrap!important;color:#111!important;flex:0 0 auto!important}
+.viewer .toolbar .viewer-home-return{order:2!important;margin-left:20px!important;font-family:inherit!important;font-size:14px!important;font-weight:400!important;line-height:1.5!important;letter-spacing:.02em!important;text-decoration:none!important;white-space:nowrap!important;color:#111!important;flex:0 0 auto!important}
 @media(max-width:560px){.viewer .toolbar .viewer-home-return{margin-left:12px!important}}
 
-.viewer-footer{flex:0 0 auto;text-align:center;padding:12px 20px 16px;background:#faf9f6;color:#9e948e;font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN";letter-spacing:0}
+.viewer-footer{flex:0 0 auto;text-align:center;padding:12px 20px 16px;background:#faf9f6;color:#9e948e;font-family:inherit;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:0}
 /* Match the HOME navigation's vertical position without moving page content. */
 .top.site-navigation-header{margin-top:0!important;top:-23px!important}
 
@@ -299,7 +299,7 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
 .top.site-navigation-header .language-nav{
  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-end!important;
  gap:9px!important;margin:0!important;padding:0!important;
- font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN"!important;letter-spacing:.02em!important;white-space:nowrap!important;
+ font-family:inherit!important;font-size:14px!important;font-weight:400!important;line-height:1.5!important;letter-spacing:.02em!important;white-space:nowrap!important;
 }
 .top.site-navigation-header .language-nav > *{
  font:inherit!important;letter-spacing:inherit!important;white-space:nowrap!important;
@@ -313,7 +313,7 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
 .top.site-navigation-header .language-nav a:hover:not(.active-language){text-decoration:none!important}.top.site-navigation-header .language-nav .active-language,.top.site-navigation-header .language-nav a.active-language{text-decoration:underline!important;text-underline-offset:5px!important}
 .top.site-navigation-header > .home.home-return{
  display:block!important;flex:0 0 auto!important;margin:0 0 0 20px!important;padding:0!important;
- font:400 14px/1.5 "Hiragino Mincho ProN","Hiragino Mincho ProN"!important;letter-spacing:.02em!important;
+ font-family:inherit!important;font-size:14px!important;font-weight:400!important;line-height:1.5!important;letter-spacing:.02em!important;
  text-decoration:none!important;border:0!important;white-space:nowrap!important;color:#111!important;
 }
 @media(max-width:560px){
@@ -330,7 +330,7 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
  <main class="collection" aria-label="作品一覧"><a class="work" id="open-eating-color" href="/anything-goes/?work=eating-color&amp;work_lang=ja"><span class="art" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 01</span><span class="workname">色を食べる</span><span class="description">味ではなく、色を食べるということ。</span><span class="enter">作品を開く</span></span></a><a class="work" id="open-bubbles" href="/anything-goes/?work=bubbles&amp;work_lang=ja"><span class="art art-bubbles" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 02</span><span class="workname">泡の意味</span><span class="description">金魚と泡と、その意味を尋ねる誰か。</span><span class="enter">作品を開く</span></span></a><a class="work" id="open-sheets" href="/anything-goes/?work=sheets-memory&amp;work_lang=ja"><span class="art art-sheets" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 03</span><span class="workname">シーツの記憶</span><span class="description">大きくなってから思い出す、小さかったころの記憶。</span><span class="enter">作品を開く</span></span></a><a class="work" id="open-noah" href="/anything-goes/?work=noa-no-koto-1&amp;work_lang=ja"><span class="art art-noah" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 04</span><span class="workname">ノアのこと　一</span><span class="description">窓際の席と、二杯のコーヒー。</span><span class="enter">作品を開く</span></span></a></main>
  <footer class="foot"><span>Anything Goes</span><span>© OHLUCINDA</span></footer>
 </div>
-<section class="viewer" id="viewer" aria-label="作品ページ" aria-hidden="true"><div class="toolbar"><button id="back">Anything Goes</button><div class="langs" aria-label="Language"><button id="ja" class="active">日本語</button><span class="lang-separator" aria-hidden="true">/</span><button id="en" class="inactive">English</button></div><a class="viewer-home-return" href="https://ohlucinda.com/">HOME</a></div><iframe id="frame" title="作品" sandbox="allow-same-origin"></iframe><footer class="viewer-footer">© OHLUCINDA</footer></section>
+<section class="viewer" id="viewer" aria-label="作品ページ" aria-hidden="true"><div class="toolbar"><button id="back" lang="en">Anything Goes</button><div class="langs" aria-label="Language"><button id="ja" class="active" lang="ja">日本語</button><span class="lang-separator" aria-hidden="true">/</span><button id="en" class="inactive" lang="en">English</button></div><a class="viewer-home-return" href="https://ohlucinda.com/" lang="en">HOME</a></div><iframe id="frame" title="作品" sandbox="allow-same-origin"></iframe><footer class="viewer-footer" lang="en">© OHLUCINDA</footer></section>
 <script>
 const viewer=document.getElementById('viewer');const frame=document.getElementById('frame');const ja=document.getElementById('ja');const en=document.getElementById('en');let lang='ja';let currentWork='bubbles';
 const workParam='work';const languageParam='work_lang';
