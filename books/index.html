@@ -16,7 +16,7 @@
 :root{--paper:#fbfaf8;--ink:#343434;--muted:#777a80;--footer:#506a84}
 *{box-sizing:border-box}
 html{background:var(--paper)}
-body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:"Hiragino Sans",sans-serif;}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:""Hiragino Mincho ProN"","Hiragino Mincho ProN";}
 a{color:inherit}
 .language-switch { position:absolute; top:20px; right:clamp(18px,4vw,52px); font-size:13px; text-decoration:none; letter-spacing:.04em; color:#596574; }
 .language-switch:hover,.language-switch:focus-visible { text-decoration:underline; }
@@ -76,7 +76,7 @@ footer a{color:inherit}
  right:max(var(--books-nav-edge),calc((100vw - 1190px)/2 + var(--books-nav-edge)));
  display:flex;align-items:center;justify-content:flex-end;gap:9px;
  margin:0;padding:0;border:0;background:transparent;
- font:400 14px/1.5 'adobe-caslon-pro',Georgia,serif;
+ font:400 14px/1.5 'adobe-caslon-pro',"Hiragino Mincho ProN";
  letter-spacing:.02em;color:#171717;white-space:nowrap;
 }
 .ohl-books-nav a,.ohl-books-nav span{
@@ -100,7 +100,7 @@ footer a{color:inherit}
 @media(max-width:560px){.ohl-books-nav .ohl-language-group{gap:6px}}
 
 </style>
-<style id="ohlucinda-caslon-japanese-font">body{font-family:'adobe-caslon-pro','Hiragino Sans',sans-serif!important}body *:not(script):not(style):not(svg):not(audio):not(video):not(canvas):not(img):not(.site-wordmark){font-family:'adobe-caslon-pro','Hiragino Sans',sans-serif!important}body .site-wordmark:not(script):not(style):not(svg):not(audio):not(video):not(canvas):not(img){font-family:'jimbo-std-expanded',Georgia,serif!important}</style>  <link rel="stylesheet" href="/assets/navigation-interaction.css">
+<style id="ohlucinda-caslon-japanese-font">body{font-family:'adobe-caslon-pro','"Hiragino Mincho ProN"',"Hiragino Mincho ProN"}body *:not(script):not(style):not(svg):not(audio):not(video):not(canvas):not(img):not(.site-wordmark){font-family:'adobe-caslon-pro','"Hiragino Mincho ProN"',"Hiragino Mincho ProN"}body .site-wordmark:not(script):not(style):not(svg):not(audio):not(video):not(canvas):not(img){font-family:'"Hiragino Mincho ProN"',"Hiragino Mincho ProN"}</style>  <link rel="stylesheet" href="/assets/navigation-interaction.css">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OHLUCINDA">
@@ -114,7 +114,14 @@ footer a{color:inherit}
 <meta name="twitter:title" content="著者の作品｜日女">
 <meta name="twitter:description" content="日女の小説『蜜』、英語版 Honey、『蜜 II』。">
 <meta name="twitter:image" content="https://ohlucinda.com/images/mitsu-oh.jpg">
-</head>
+<style id="ohl-approved-language-fonts">
+html[lang="ja"] body{font-family:"Hiragino Mincho ProN"}
+html[lang="en"] body{font-family:"adobe-caslon-pro"}
+html[lang="ja"] body :lang(ja):not(.site-wordmark),html[lang="en"] body :lang(ja):not(.site-wordmark){font-family:"Hiragino Mincho ProN"}
+html[lang="ja"] body :lang(en):not(.site-wordmark),html[lang="en"] body :lang(en):not(.site-wordmark){font-family:"adobe-caslon-pro"}
+html[lang="ja"] body .viewer :lang(ja),html[lang="en"] body .viewer :lang(ja){font-family:"Hiragino Mincho ProN"}
+html[lang="ja"] body .viewer :lang(en),html[lang="en"] body .viewer :lang(en){font-family:"adobe-caslon-pro"}
+</style></head>
 <body>
 <nav class="ohl-books-nav" aria-label="サイトナビゲーション"><div class="ohl-language-group"><span class="selected" lang="ja">日本語</span><span>/</span><a lang="en" href="/books/en/">English</a></div><a class="home-return" href="/?lang=ja">HOME</a></nav>
 <main>
