@@ -81,6 +81,17 @@ html[lang] .toolbar [lang="en"] {
   font-family: "adobe-caslon-pro" !important;
 }
 
+/* HOME is an English navigation label, even on Japanese pages. */
+.site-navigation-header .home-return,
+.site-navigation-header .home-nav,
+.site-navigation-header #jem-home-link,
+.ohl-detour-nav .home-return,
+.ohl-books-nav .home-return,
+.months-nav .home-link,
+.viewer .toolbar .viewer-home-return {
+  font-family: "adobe-caslon-pro" !important;
+}
+
 /* Verified reference geometry shared by Months and the article viewer. */
 :root {
   --ohl-nav-edge: clamp(22px, 5vw, 76px);
