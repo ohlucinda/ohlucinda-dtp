@@ -77,27 +77,27 @@ and page.url != "/bookmarks/" %}
 <div class="post-nav">
 
   {% if page.previous.url %}
-    <a href="{{ page.previous.url | relative_url }}">
+    <a href="{{ page.previous.url | relative_url }}" lang="en">
       &lt; back
     </a>
   {% endif %}
 
  {% if page.url == "/about/" or page.url == "/bookmarks/" %}
 
-  <a href="{{ '/' | relative_url }}">
+  <a href="{{ '/' | relative_url }}" lang="en">
     home
   </a>
 
 {% else %}
 
-  <a href="{{ '/months/' | relative_url }}">
+  <a href="{{ '/months/' | relative_url }}" lang="en">
     months
   </a>
 
 {% endif %}
 
   {% if page.next.url %}
-    <a href="{{ page.next.url | relative_url }}">
+    <a href="{{ page.next.url | relative_url }}" lang="en">
       next &gt;
     </a>
   {% endif %}
@@ -111,20 +111,20 @@ and page.url != "/bookmarks/" %}
 <div class="footer {% if page.url != '/' %}post-footer{% endif %}">
 
   <div class="touch">
-    <a href="mailto:jemmusicja@duck.com">GET IN TOUCH</a>
+    <a href="mailto:jemmusicja@duck.com" lang="en">GET IN TOUCH</a>
   </div>
 
   <div class="part">
-    <em>Je'm is part of</em> OHLUCINDA
+    <em lang="en">Je'm is part of</em> <span lang="en">OHLUCINDA</span>
   </div>
 
   <div class="links">
-    <a href="https://lyrics.ohlucinda.com" target="_blank">Lyrics</a> |
-    <a href="https://gem.ohlucinda.com" target="_blank">gem</a> |
-    <a href="https://shiroiasa.ohlucinda.com" target="_blank">白い朝</a>
+    <a href="https://lyrics.ohlucinda.com" target="_blank" lang="en">Lyrics</a> |
+    <a href="https://gem.ohlucinda.com" target="_blank" lang="en">gem</a> |
+    <a href="https://shiroiasa.ohlucinda.com" target="_blank" lang="ja">白い朝</a>
   </div>
 
-  <div class="copyright">
+  <div class="copyright" lang="en">
     © 2024 All rights reserved
   </div>
 
