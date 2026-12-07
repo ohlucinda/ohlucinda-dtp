@@ -143,6 +143,14 @@ html[lang="en"] body{font-family:"adobe-caslon-pro"}
 html[lang="ja"] :lang(en),html[lang="en"] :lang(en){font-family:"adobe-caslon-pro"}
 html[lang="ja"] :lang(ja),html[lang="en"] :lang(ja){font-family:"Hiragino Mincho ProN"}
 </style>  <link rel="stylesheet" href="/assets/navigation-interaction.css">
+<style id="page-nav-alignment-only">
+/* About only: align the navigation with the verified HOME/Months edge and text line.
+   No page content, typography, or layout rules are changed. */
+.frame > header.mast.site-navigation-header {
+  top: var(--ohl-home-line) !important;
+  right: max(var(--ohl-home-edge), calc((100vw - 1190px) / 2 + var(--ohl-home-edge))) !important;
+}
+</style>
 </head><body><div class="frame">
 <header class="mast site-navigation-header"><nav class="nav"><div class="ohl-language-group"><span class="active-language" lang="en">Japanese</span> <span class="lang-separator">/</span> <a href="/about/en/" lang="en">English</a></div><a class="home-return" href="/?lang=ja" lang="en">HOME</a></nav></header>
 <main class="page"><h1>About</h1>
