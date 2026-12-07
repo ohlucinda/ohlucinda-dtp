@@ -107,7 +107,7 @@ html[lang] .post-nav [lang="en"] {
   box-sizing:border-box!important;
   position:relative!important;
   left:50%!important;
-  top:-23px!important;
+  top:-30px!important;
   transform:translateX(-50%)!important;
   width:calc(min(100vw,1190px) - 2 * var(--ohl-nav-edge))!important;
   max-width:none!important;
@@ -195,8 +195,8 @@ html[lang] .post-nav [lang="en"] {
 /* The open Anything Goes viewer uses the same right edge and vertical text line
    as the section navigation. Keep the toolbar's overall height unchanged. */
 .viewer .toolbar{
-  padding-top:43px!important;
-  padding-bottom:10px!important;
+  padding-top:36px!important;
+  padding-bottom:17px!important;
   -webkit-font-smoothing:auto!important;
 }
 .viewer .toolbar .langs{
@@ -229,4 +229,18 @@ html[lang] .post-nav [lang="en"] {
 .site-navigation-header .ohl-language-group{display:flex!important;align-items:center!important;gap:9px!important}
 @media(max-width:560px){
   .site-navigation-header .ohl-language-group{gap:6px!important}
+}
+
+
+/* Match the HOME header's smaller-screen baseline as well. */
+@media(max-width:560px){
+  .site-navigation-header,.ohl-detour-nav,.ohl-books-nav,.months-nav{
+    top:-26px!important;
+    height:58px!important;
+    padding:31px 0 4px!important;
+  }
+  .viewer .toolbar{
+    padding-top:31px!important;
+    padding-bottom:4px!important;
+  }
 }
