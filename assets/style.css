@@ -476,4 +476,4 @@ and (orientation: landscape) {
 
 
 /* Preserve the site's dedicated wordmark typeface. Text elsewhere follows its page- and language-specific font rules. */
-body .site-wordmark:not(script):not(style):not(svg):not(audio):not(video):not(canvas):not(img){font-family:'Hiragino Mincho ProN',Georgia,serif!important}
+body .site-wordmark:not(script):not(style):not(svg):not(audio):not(video):not(canvas):not(img){font-family:inherit!important}
