@@ -11,19 +11,6 @@ body > main{max-width:1150px;padding:25px clamp(22px,5vw,76px) 95px;line-height:
 .months-hub{color:#191919}
 .months-hub *{box-sizing:border-box}
 .months-hub a{color:inherit}
-.months-nav{
-  position:absolute;z-index:10;
-  top:calc(30px + (clamp(26px,3.1vw,41px) * 1.2 - 21px)/2);
-  right:max(clamp(22px,5vw,76px),calc((100vw - 1190px)/2 + clamp(22px,5vw,76px)));
-  display:flex;align-items:center;justify-content:flex-end;gap:0;
-  font:400 14px/1.5 'adobe-caslon-pro',Georgia,serif;
-  letter-spacing:.02em;color:#111;white-space:nowrap
-}
-.months-nav .langs{display:flex;align-items:center;gap:9px}
-.months-nav .selected{color:#111;text-decoration:underline;text-underline-offset:5px}
-.months-nav .unavailable{color:#999}
-.months-nav .home-link{margin-left:20px;color:#111;text-decoration:none}
-.months-nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .months-hub .months-head{padding:110px 0 58px}
 .months-hub .eyebrow{margin:0 0 14px;font:400 12px/1.5 'adobe-caslon-pro',Georgia,serif;letter-spacing:.14em;color:#7a7a7a}
 .months-hub h1{font:400 clamp(38px,5vw,56px)/1.2 'adobe-caslon-pro',Georgia,serif;margin:0 0 21px}
@@ -59,11 +46,6 @@ body > main{max-width:1150px;padding:25px clamp(22px,5vw,76px) 95px;line-height:
   .months-hub .months-head{padding:100px 0 46px}
   .months-hub .latest{padding-bottom:45px}
   .months-hub .months-foot{margin-top:75px}
-}
-@media(max-width:560px){
-  .months-nav{top:calc(23px + (27px * 1.2 - 21px)/2);right:20px}
-  .months-nav .langs{gap:6px}
-  .months-nav .home-link{margin-left:12px}
 }
 </style>
 
