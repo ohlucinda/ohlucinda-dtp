@@ -1,4 +1,11 @@
 # OHLUCINDA / Anything Goes 制作・公開基準
+
+## ナビゲーション表記（2026-12-08確定）
+- OHLUCINDAのHOME上部にある言語切替だけは、現在の「日本語 / English」の表記・デザインを維持する。
+- それ以外の総合サイト内ページと作品ビューアーでは、言語切替を「Japanese / English」と表示する。
+- 両方ともAdobe Caslon Pro、14px、400、line-height 1.5、letter-spacing .02em。Japaneseも英語表記として扱う。
+- HOMEの右端と縦位置を共通基準にし、一覧・作品ビューアー・記事・About・Bookmarks・Monthsをすべて同じ位置に揃える。
+
 更新日: 2026-10-21（HOME・一覧・作品の言語管理方針を更新）
 
 この文書は、どのナギ（ChatGPT担当者）でも、作品を追加・更新するとき同じ処理を再現できるようにするための実務ルール。現行のGitHub実装を基に記述する。
