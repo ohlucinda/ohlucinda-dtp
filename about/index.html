@@ -135,7 +135,11 @@ h1{font-family:inherit;font-weight:400;font-size:clamp(30px,4vw,49px);letter-spa
 .site-navigation-header{-webkit-font-smoothing:auto;}
 </style>
   <link rel="stylesheet" href="/assets/navigation-interaction.css">
-<style id="ohl-approved-language-fonts">html[lang="ja"] body{font-family:"Hiragino Mincho ProN"}html[lang="en"] body{font-family:"adobe-caslon-pro"}body :lang(ja):not(.site-wordmark){font-family:"Hiragino Mincho ProN"}body :lang(en):not(.site-wordmark){font-family:"adobe-caslon-pro"}</style></head><body><div class="frame">
+<style id="ohl-approved-language-fonts">
+/* Language-specific typefaces. Mixed-language runs follow their own lang attribute. */
+html[lang="ja"] body :lang(ja):not(.site-wordmark),html[lang="en"] body :lang(ja):not(.site-wordmark){font-family:"Hiragino Mincho ProN"}
+html[lang="ja"] body :lang(en):not(.site-wordmark),html[lang="en"] body :lang(en):not(.site-wordmark){font-family:"adobe-caslon-pro"}
+</style></head><body><div class="frame">
 <header class="mast site-navigation-header"><nav class="nav"><div class="ohl-language-group"><span class="active-language">日本語</span> <span class="lang-separator">/</span> <a href="/about/en/">English</a></div><a class="home-return" href="/?lang=ja">HOME</a></nav></header>
 <main class="page"><h1>About</h1>
 <div class="prose">
