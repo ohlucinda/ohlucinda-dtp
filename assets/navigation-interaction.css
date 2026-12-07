@@ -139,17 +139,13 @@ html[lang] .toolbar [lang="en"] {
 .site-navigation-header .nav,
 .site-navigation-header .nav-right,
 .site-navigation-header .topright,
-.site-navigation-header .language-nav,
-.site-navigation-header .ohl-language-group,
-.ohl-detour-nav .ohl-language-group,
-.ohl-books-nav .ohl-language-group,
-.months-nav .langs {
+.site-navigation-header .language-nav {
   position: static !important;
   display: flex !important;
   flex-flow: row nowrap !important;
   align-items: center !important;
   justify-content: flex-end !important;
-  gap: 9px !important;
+  gap: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
   white-space: nowrap !important;
@@ -166,6 +162,18 @@ html[lang] .toolbar [lang="en"] {
   white-space: nowrap !important;
 }
 .ohl-detour-nav .return { margin: 0 20px 0 0 !important; }
+.site-navigation-header .ohl-language-group,
+.ohl-detour-nav .ohl-language-group,
+.ohl-books-nav .ohl-language-group,
+.months-nav .langs {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  gap: 9px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+}
 .site-navigation-header .nav a,
 .site-navigation-header .nav span,
 .site-navigation-header .nav-right a,
