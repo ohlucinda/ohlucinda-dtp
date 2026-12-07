@@ -265,8 +265,9 @@
 main a:hover,main a:focus-visible{color:#E2D9B2;border-color:#E2D9B2}
 </style>
 <style id="ohl-approved-language-fonts">
-html[lang="ja"] body,html[lang="ja"] body :lang(ja),html[lang="en"] body :lang(ja){font-family:"Hiragino Mincho ProN"!important}
-html[lang="ja"] body :lang(en),html[lang="en"] body,html[lang="en"] body :lang(en){font-family:"adobe-caslon-pro"!important}
+/* Language-specific typefaces. Mixed-language runs follow their own lang attribute. */
+html[lang="ja"] body :lang(ja):not(.site-wordmark),html[lang="en"] body :lang(ja):not(.site-wordmark){font-family:"Hiragino Mincho ProN"}
+html[lang="ja"] body :lang(en):not(.site-wordmark),html[lang="en"] body :lang(en):not(.site-wordmark){font-family:"adobe-caslon-pro"}
 </style></head><body>
 <div class="wrap"><nav aria-label="Navigation" class="mast site-unified-header site-navigation-header"><div class="nav-right"><div class="ohl-language-group"><span class="back active-lang">日本語</span><span class="lang-sep"> / </span><a class="back" href="/bookmarks/en/" lang="en">English</a></div><a class="back home-nav" href="/?lang=ja" lang="en">HOME</a></div></nav>
 <header class="intro"><h1 lang="en">Bookmarks</h1><p class="lead">日女に関連するものを、ここに集めています。</p></header>
