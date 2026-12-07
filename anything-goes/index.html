@@ -334,16 +334,46 @@ html[lang="en"] body{font-family:"adobe-caslon-pro"}
 html[lang="ja"] :lang(en),html[lang="en"] :lang(en){font-family:"adobe-caslon-pro"}
 html[lang="ja"] :lang(ja),html[lang="en"] :lang(ja){font-family:"Hiragino Mincho ProN"}
 </style>  <link rel="stylesheet" href="/assets/navigation-interaction.css">
-<style id="anything-goes-nav-link-decoration">
-/* Anything Goes listing only: links are plain unless hovered.
-   The selected language remains underlined through its .selected span. */
-nav.ohl-detour-nav a[href] {
-  text-decoration: none !important;
+<style id="anything-goes-nav-language-stability">
+/* Keep both language labels metrically identical in either selected state.
+   The nav geometry and its existing right/vertical anchors are unchanged. */
+nav.ohl-detour-nav{
+  z-index:1000!important;
+  pointer-events:auto!important;
+}
+nav.ohl-detour-nav .ohl-language-group{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  gap:9px!important;
+}
+nav.ohl-detour-nav .ohl-language-group > a[href],
+nav.ohl-detour-nav .ohl-language-group > span,
+nav.ohl-detour-nav > a.home-return{
+  display:inline-block!important;
+  box-sizing:border-box!important;
+  font-family:'adobe-caslon-pro'!important;
+  font-size:14px!important;
+  font-style:normal!important;
+  font-weight:400!important;
+  line-height:1.5!important;
+  letter-spacing:.02em!important;
+  font-synthesis:none!important;
+  white-space:nowrap!important;
+}
+nav.ohl-detour-nav .ohl-language-group > a[href]{
+  position:relative!important;
+  z-index:1001!important;
+  pointer-events:auto!important;
+  cursor:pointer!important;
+}
+@media(max-width:640px){
+  nav.ohl-detour-nav .ohl-language-group{gap:6px!important}
 }
 </style>
 </head><body>
 <div class="shell">
- <nav class="ohl-detour-nav" aria-label="サイトナビゲーション"><div class="ohl-language-group"><span class="selected" lang="en">Japanese</span><span class="lang-separator">/</span><a href="/anything-goes/en/" lang="en">English</a></div><a class="home-return" href="/?lang=ja" lang="en">HOME</a></nav>
+ <nav class="ohl-detour-nav" aria-label="サイトナビゲーション"><div class="ohl-language-group"><span class="selected" lang="en">Japanese</span><span class="lang-separator">/</span><a href="https://ohlucinda.com/anything-goes/en/" target="_self" lang="en">English</a></div><a class="home-return" href="/?lang=ja" lang="en">HOME</a></nav>
  <div class="heading"><div><h1>Anything Goes.</h1></div><div class="side">A place for the unexpected.</div></div>
  <main class="collection" aria-label="作品一覧"><a class="work" id="open-eating-color" href="/anything-goes/?work=eating-color&amp;work_lang=ja"><span class="art" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 01</span><span class="workname">色を食べる</span><span class="description">味ではなく、色を食べるということ。</span><span class="enter">作品を開く</span></span></a><a class="work" id="open-bubbles" href="/anything-goes/?work=bubbles&amp;work_lang=ja"><span class="art art-bubbles" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 02</span><span class="workname">泡の意味</span><span class="description">金魚と泡と、その意味を尋ねる誰か。</span><span class="enter">作品を開く</span></span></a><a class="work" id="open-sheets" href="/anything-goes/?work=sheets-memory&amp;work_lang=ja"><span class="art art-sheets" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 03</span><span class="workname">シーツの記憶</span><span class="description">大きくなってから思い出す、小さかったころの記憶。</span><span class="enter">作品を開く</span></span></a><a class="work" id="open-noah" href="/anything-goes/?work=noa-no-koto-1&amp;work_lang=ja"><span class="art art-noah" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 04</span><span class="workname">ノアのこと　一</span><span class="description">窓際の席と、二杯のコーヒー。</span><span class="enter">作品を開く</span></span></a></main>
  <footer class="foot"><span>Anything Goes</span><span>© OHLUCINDA</span></footer>
