@@ -631,3 +631,43 @@ html[lang] .post-nav [lang="en"] {
     right:7vw!important;
   }
 }
+
+
+/* FINAL NAV ALIGNMENT: use the Anything Goes listing's actual shell edge.
+   Its .shell is 1100px wide with 6vw side padding (capped at 92px),
+   and its navigation begins at the shell's 23px top inset.
+   Reuse those same coordinates for About and the Detours landing page. */
+:root{
+  --ohl-listing-nav-right:max(clamp(27px,6vw,92px),calc((100vw - 1100px)/2 + clamp(27px,6vw,92px)));
+}
+.frame > header.mast.site-navigation-header,
+body > nav.ohl-detour-nav{
+  box-sizing:border-box!important;
+  position:absolute!important;
+  top:23px!important;
+  right:var(--ohl-listing-nav-right)!important;
+  bottom:auto!important;
+  left:auto!important;
+  transform:none!important;
+  width:auto!important;
+  height:21px!important;
+  min-height:21px!important;
+  margin:0!important;
+  padding:0!important;
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+}
+.frame > header.mast.site-navigation-header > .nav,
+body > nav.ohl-detour-nav .ohl-language-group,
+body > nav.ohl-detour-nav > .home-return{
+  position:static!important;
+  top:auto!important;
+  transform:none!important;
+}
+@media(max-width:650px){
+  :root{--ohl-listing-nav-right:7vw}
+  .frame > header.mast.site-navigation-header,
+  body > nav.ohl-detour-nav{top:23px!important}
+}
