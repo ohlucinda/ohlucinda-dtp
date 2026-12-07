@@ -335,17 +335,11 @@ html[lang="ja"] :lang(en),html[lang="en"] :lang(en){font-family:"adobe-caslon-pr
 html[lang="ja"] :lang(ja),html[lang="en"] :lang(ja){font-family:"Hiragino Mincho ProN"}
 </style>  <link rel="stylesheet" href="/assets/navigation-interaction.css">
 <style id="page-nav-alignment-only">
-/* Anything Goes listing only: preserve its in-flow header and content position.
-   Shift the header's visual position to the verified HOME/Months text line and right edge. */
+/* Anything Goes listing only: use the exact HOME navigation anchors.
+   Keep the header absolute so the list content does not move. */
 .shell > header.top.site-navigation-header {
-  top: calc(var(--ohl-home-line) - 36px) !important;
-  right: calc(var(--ohl-home-edge) - clamp(27px, 6vw, 92px)) !important;
-}
-@media (max-width: 650px) {
-  .shell > header.top.site-navigation-header {
-    top: calc(var(--ohl-home-line) - 26px) !important;
-    right: calc(var(--ohl-home-edge) - 7vw) !important;
-  }
+  top: var(--ohl-home-line) !important;
+  right: max(var(--ohl-home-edge), calc((100vw - 1190px) / 2 + var(--ohl-home-edge))) !important;
 }
 </style>
 </head><body>
