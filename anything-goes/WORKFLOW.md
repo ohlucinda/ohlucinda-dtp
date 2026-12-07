@@ -79,9 +79,12 @@ OHLUCINDA総合サイトの最新ルールは[../README.md](../README.md)に従�
 | 標準本文のサイズ | `clamp(15px, 1.35vw, 18px)` |
 | 標準本文の字間 | `letter-spacing: .035em` |
 
-**タイトルと本文のフォント候補列（日本語・英語、全作品共通）**:
-日本語は Hiragino Mincho ProN、英語は Adobe Caslon Pro。Jimbo Std ExpandedはOHLUCINDA HOME最上位のワードマークだけに限定する。
-これは候補順であり、OSごとの字形が完全一致することを保証するものではない。標準本文はこのファミリーを継承し、タイトルにも同じファミリーを適用する。小画面用のメディアクエリでも、タイトルと本文の**フォント候補列・文字サイズを別値に上書きしない**。
+**タイトルと本文のフォント（日本語・英語）**:
+- 日本語：Hiragino Mincho ProNのみ。
+- 英語：Adobe Caslon Pro（adobe-caslon-pro）のみ。
+- 代替フォント、フォールバック、generic familyは指定しない。
+- Jimbo Std ExpandedはOHLUCINDA HOME最上位のワードマークだけに使用できる。Anything Goesの一覧・作品本文・ナビには使用しない。
+- 文字サイズと作品固有レイアウトは既存の指定を維持する。
 
 ### 本文レイアウトは作品ごとに自由
 
