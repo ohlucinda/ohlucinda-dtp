@@ -69,6 +69,18 @@ html[lang] .toolbar [lang="en"] {
   font-family: "adobe-caslon-pro" !important;
 }
 
+/* Separators belong to the English navigation labels. */
+.site-navigation-header .lang-separator,
+.site-navigation-header .lang-sep,
+.site-navigation-header .ohl-language-group > span:not([lang]),
+.ohl-detour-nav .lang-separator,
+.ohl-detour-nav .ohl-language-group > span:not([lang]),
+.ohl-books-nav .ohl-language-group > span:not([lang]),
+.months-nav .langs > span:not([lang]),
+.viewer .toolbar .lang-separator {
+  font-family: "adobe-caslon-pro" !important;
+}
+
 /* Verified reference geometry shared by Months and the article viewer. */
 :root {
   --ohl-nav-edge: clamp(22px, 5vw, 76px);
