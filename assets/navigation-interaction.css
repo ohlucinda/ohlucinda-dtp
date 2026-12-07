@@ -109,24 +109,23 @@ html[lang] .toolbar [lang="en"] {
   }
 }
 
-/* Section-page headers: one viewport anchor, one text line, one right edge. */
-.frame > header.site-navigation-header,
-.wrap > nav.site-unified-header.site-navigation-header,
+/* Section-page navigation uses the verified Months right edge and text line. */
+.site-navigation-header,
 .ohl-detour-nav,
 .ohl-books-nav,
 .months-nav {
   box-sizing: border-box !important;
   position: absolute !important;
   top: var(--ohl-nav-line-top) !important;
-  left: 50% !important;
-  right: auto !important;
-  transform: translateX(-50%) !important;
-  width: 100vw !important;
+  right: max(var(--ohl-nav-edge), calc((100vw - 1190px) / 2 + var(--ohl-nav-edge))) !important;
+  left: auto !important;
+  transform: none !important;
+  width: auto !important;
   max-width: none !important;
-  height: 21px !important;
-  min-height: 21px !important;
+  height: auto !important;
+  min-height: 0 !important;
   margin: 0 !important;
-  padding: 0 max(var(--ohl-nav-edge), calc((100vw - 1190px) / 2 + var(--ohl-nav-edge))) 0 0 !important;
+  padding: 0 !important;
   display: flex !important;
   flex-flow: row nowrap !important;
   align-items: center !important;
