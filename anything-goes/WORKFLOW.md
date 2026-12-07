@@ -17,12 +17,12 @@
 ## 2. Anything Goesの共通ナビ
 
 作品ビューア上部の順序は必ず次:
-**Anything Goes　日本語 / English　HOME**
+**Anything Goes　Japanese / English　HOME**
 
 - `Anything Goes`: 作品一覧へ戻るボタン。
-- `日本語 / English`: 同じ作品の言語切り替え。
+- `Japanese / English`: 同じ作品の言語切り替え。
 - `HOME`: OHLUCINDAのホームページに戻るリンク。最後（最右端）。
-- 英語のナビ項目（Anything Goes / English / HOME）は Adobe Caslon Pro（`adobe-caslon-pro`）のみ、日本語の「日本語」は Hiragino Mincho ProN のみ。フォールバックやgeneric familyは指定しない。通常400、**14px、line-height: 1.5、letter-spacing: .02em**。
+- ナビ項目（Anything Goes / Japanese / English / HOME）はすべて Adobe Caslon Pro（`adobe-caslon-pro`）。`Japanese` も英語表記として扱い、Hiragino Mincho ProNは使わない。フォールバックやgeneric familyは指定しない。通常400、**14px、line-height: 1.5、letter-spacing: .02em**。
 - ナビ内の切り替えの間隔: デスクトップ `gap:9px`、幅560px以下 `gap:6px`。
 - `Anything Goes` と言語群の間隔: 20px、幅560px以下は12px。
 - HOMEの左側にも20px、幅560px以下は12pxの余白を設ける。ただしCSSの `order` とDOM順の両方を点検し、**HOMEと日本語がくっつくことを絶対に防ぐ**。
@@ -34,7 +34,7 @@
 
 ### Anything Goesの作品一覧（入口）も言語切り替えを常設
 
-- **日本語一覧 `/anything-goes/` と英語一覧 `/anything-goes/en/` の両方の右上に `日本語 / English　HOME` を表示**する。記事内ビューアと同じ14px・Adobe Caslon Pro・`letter-spacing:.02em`・項目間 `9px`（560px以下は `6px`）・HOMEの左余白 `20px`（560px以下は `12px`）。HOMEの文字の右端と縦位置も総合HOME基準を維持する。
+- **日本語一覧 `/anything-goes/` と英語一覧 `/anything-goes/en/` の両方の右上に `Japanese / English　HOME` を表示**する。記事内ビューアと同じ14px・Adobe Caslon Pro・`letter-spacing:.02em`・項目間 `9px`（560px以下は `6px`）・HOMEの左余白 `20px`（560px以下は `12px`）。HOMEの文字の右端と縦位置も総合HOME基準を維持する。
 - 表示中の言語に下線（`text-underline-offset:5px`）を付ける。もう一方の言語は**実リンク**で、一覧の日本語から `/anything-goes/en/`、英語から `/anything-goes/` に移動する。切り替えによって記事を勝手に開かない。
 - **HOMEへの戻り先はHOMEで選んだ基準言語から決める。** 日本語HOMEで出発したら日本語HOME、英語HOMEで出発したら英語HOME。HOMEを経由せず一覧を直接開き、HOMEの選択がまだないときだけ、その一覧の言語をHOMEの初期基準とする。**一覧の切り替えだけで、HOMEで選んだ言語は変えない。**
 - **一覧自体を切り替える操作は、その一覧へ帰る基準言語を更新する。** 日本語HOMEから来て英語一覧を選べば、記事から一覧に戻るときは英語一覧、HOMEに戻るときは日本語HOME。
@@ -53,9 +53,9 @@ OHLUCINDA総合サイトの最新ルールは[../README.md](../README.md)に従�
 
 - `HOME基準`：HOMEで最後に明示的に選んだ言語。その閲覧の流れでHOMEを経由していない場合は直接開いた一覧URLの言語を初期基準とする。
 - `一覧基準`：現在入っているAnything Goes一覧で選んだ言語。一覧右上の日本語 / Englishの**ページ切り替え**で更新する。個別作品ビューアで言語を切り替えても維持する。
-- `作品表示言語`：ビューア内の日本語 / Englishで選ぶ。URLの `work_lang` はこの表示にだけ効く。HOME基準や一覧基準を更新しない。
+- `作品表示言語`：ビューア内のJapanese / Englishで選ぶ。URLの `work_lang` はこの表示にだけ効く。HOME基準や一覧基準を更新しない。
 - **作品の「Anything Goes」ボタンは一覧基準へ戻す。HOMEリンクはHOME基準へ戻す。** どちらも現在読んでいる翻訳の言語を根拠に行き先を変えない。
-- 例：日本語HOME → 日本語一覧 → 英語一覧へ切替 → 英語作品 → 作品だけ日本語へ切替 → 「Anything Goes」で英語一覧、 「HOME」で日本語HOME。
+- 例：日本語HOME → 日本語一覧 → 英語一覧へ切替 → 英語作品 → 作品だけJapaneseへ切替 → 「Anything Goes」で英語一覧、 「HOME」で日本語HOME。
 - **深いリンク**：`/anything-goes/en/?work=...&work_lang=ja` のように一覧URLと表示言語が異なる場合、一覧へ戻る基準は `/anything-goes/en/`、作品表示は `ja`。HOME基準が未指定なら一覧URLの言語を使う。日本語側も同じ。
 - **明示的なURLと言語を尊重**し、以前の保存値・リファラーで上書きしない。別タブ、リロード、戻る履歴を含めてチェックし、必要な状態保持が検証できない間は動作完了を宣言しない。
 - ナビゲーションのフォント・位置・右端・間隔・下線・順番・モバイル表示、作品本文・サムネイルのデザインは、この言語管理変更の対象外である。
