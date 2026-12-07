@@ -145,7 +145,7 @@
   top:auto!important;
   margin-top:0!important;
   align-items:center!important;
-  font:400 14px/1.5 "Hiragino Mincho ProN"!important;
+  font:400 14px/1.5 "Hiragino Mincho ProN";
   letter-spacing:.02em!important;
 }
 .site-navigation-header .active-language,
@@ -201,7 +201,7 @@
  display:flex!important;flex-flow:row nowrap!important;
  align-items:center!important;justify-content:flex-end!important;
  gap:9px!important;margin:0!important;padding:0!important;
- font:400 14px/1.5 "Hiragino Mincho ProN"!important;
+ font:400 14px/1.5 "Hiragino Mincho ProN";
  letter-spacing:.02em!important;white-space:nowrap!important;
 }
 .site-navigation-header .nav a,.site-navigation-header .nav span,
@@ -209,7 +209,7 @@
 .site-navigation-header .topright a,.site-navigation-header .topright span,
 .site-navigation-header .language-nav a,.site-navigation-header .language-nav span,
 .site-navigation-header > .home{
- font:400 14px/1.5 "Hiragino Mincho ProN"!important;
+ font:400 14px/1.5 "Hiragino Mincho ProN";
  letter-spacing:.02em!important;white-space:nowrap!important;
  padding:0!important;
 }
@@ -284,7 +284,11 @@
 </style>
 <link rel="stylesheet" href="/assets/detour-link-hover.css">
   <link rel="stylesheet" href="/assets/navigation-interaction.css">
-<style id="ohl-approved-language-fonts">html[lang="ja"] body{font-family:"Hiragino Mincho ProN"}html[lang="en"] body{font-family:"adobe-caslon-pro"}body :lang(ja):not(.site-wordmark){font-family:"Hiragino Mincho ProN"}body :lang(en):not(.site-wordmark){font-family:"adobe-caslon-pro"}</style></head>
+
+<style id="ohl-approved-language-fonts">
+html[lang="ja"] body :lang(ja):not(.site-wordmark),html[lang="en"] body :lang(ja):not(.site-wordmark){font-family:"Hiragino Mincho ProN"}
+html[lang="ja"] body :lang(en):not(.site-wordmark),html[lang="en"] body :lang(en):not(.site-wordmark){font-family:"adobe-caslon-pro"}
+</style></head>
 <body><nav class="ohl-detour-nav" aria-label="サイトナビゲーション"><div class="ohl-language-group"><span class="selected">日本語</span><span class="lang-separator">/</span><a  href="/detour/en/" lang="en">English</a></div><a class="home-return" href="/" lang="en">HOME</a></nav>
 <div class="wrap">
 <header class="top site-unified-header site-navigation-header" aria-hidden="true"></header>
