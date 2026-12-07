@@ -89,7 +89,7 @@
       link.href=latest.url;
     }else{
       link.querySelector('#latest-months-title').textContent='最新の文章を見る';
-      link.href='https://ohlucinda.com/months/';
+      link.href='https://ohlucinda.com/months/?from_lang=ja';
     }
   }
   new MutationObserver(show).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
