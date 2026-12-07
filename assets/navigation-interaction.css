@@ -190,3 +190,33 @@ html[lang] .post-nav [lang="en"] {
   .ohl-books-nav .home-return,.months-nav .home-link{margin-left:12px!important}
   .ohl-detour-nav .return{margin-right:12px!important}
 }
+
+
+/* The open Anything Goes viewer uses the same right edge and vertical text line
+   as the section navigation. Keep the toolbar's overall height unchanged. */
+.viewer .toolbar{
+  padding-top:7px!important;
+  padding-bottom:46px!important;
+  -webkit-font-smoothing:auto!important;
+}
+.viewer .toolbar .langs{
+  gap:9px!important;
+  align-items:center!important;
+}
+.viewer .toolbar .langs button,
+.viewer .toolbar .langs .lang-separator,
+.viewer .toolbar #back,
+.viewer .toolbar .viewer-home-return{
+  color:#111!important;
+  font:400 14px/1.5 'adobe-caslon-pro'!important;
+  letter-spacing:.02em!important;
+  white-space:nowrap!important;
+}
+.viewer .toolbar .langs button.active{
+  border:0!important;
+  text-decoration:underline!important;
+  text-underline-offset:5px!important;
+}
+@media(max-width:560px){
+  .viewer .toolbar .langs{gap:6px!important}
+}
