@@ -162,6 +162,7 @@ html[lang] .toolbar [lang="en"] {
   white-space: nowrap !important;
 }
 .ohl-detour-nav .return { margin: 0 20px 0 0 !important; }
+.site-navigation-header .language-nav,
 .site-navigation-header .ohl-language-group,
 .ohl-detour-nav .ohl-language-group,
 .ohl-books-nav .ohl-language-group,
@@ -203,6 +204,7 @@ html[lang] .toolbar [lang="en"] {
   color: #111 !important;
 }
 @media (max-width: 640px) {
+  .site-navigation-header .language-nav,
   .site-navigation-header .ohl-language-group,
   .ohl-detour-nav .ohl-language-group,
   .ohl-books-nav .ohl-language-group,
