@@ -195,8 +195,8 @@ html[lang] .post-nav [lang="en"] {
 /* The open Anything Goes viewer uses the same right edge and vertical text line
    as the section navigation. Keep the toolbar's overall height unchanged. */
 .viewer .toolbar{
-  padding-top:7px!important;
-  padding-bottom:46px!important;
+  padding-top:43px!important;
+  padding-bottom:10px!important;
   -webkit-font-smoothing:auto!important;
 }
 .viewer .toolbar .langs{
