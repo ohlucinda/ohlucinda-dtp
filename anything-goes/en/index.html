@@ -334,6 +334,20 @@ html[lang="en"] body{font-family:"adobe-caslon-pro"}
 html[lang="ja"] :lang(en),html[lang="en"] :lang(en){font-family:"adobe-caslon-pro"}
 html[lang="ja"] :lang(ja),html[lang="en"] :lang(ja){font-family:"Hiragino Mincho ProN"}
 </style>  <link rel="stylesheet" href="/assets/navigation-interaction.css">
+<style id="page-nav-alignment-only">
+/* Anything Goes listing only: preserve its in-flow header and content position.
+   Shift the header's visual position to the verified HOME/Months text line and right edge. */
+.shell > header.top.site-navigation-header {
+  top: calc(var(--ohl-home-line) - 36px) !important;
+  right: calc(var(--ohl-home-edge) - clamp(27px, 6vw, 92px)) !important;
+}
+@media (max-width: 650px) {
+  .shell > header.top.site-navigation-header {
+    top: calc(var(--ohl-home-line) - 26px) !important;
+    right: calc(var(--ohl-home-edge) - 7vw) !important;
+  }
+}
+</style>
 </head><body>
 <div class="shell">
  <header class="top site-unified-header site-navigation-header"><nav class="language-nav" aria-label="Language"><a href="/anything-goes/" lang="en">Japanese</a><span class="lang-separator" aria-hidden="true">/</span><span class="active-language" lang="en" aria-current="page">English</span></nav><a class="home home-return" href="/en/" lang="en">HOME</a></header>
