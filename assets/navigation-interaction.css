@@ -2,18 +2,20 @@
    Geometry follows the verified Months navigation and Anything Goes viewer.
    Japanese and English typefaces are assigned by the existing language rules. */
 
-/* Interaction: hover adds an underline only. Link colors never change. */
-.switch a[href]:hover,
-.site-navigation-header a[href]:hover,
-.ohl-detour-nav a[href]:hover,
-.ohl-books-nav a[href]:hover,
-.months-nav a[href]:hover,
-.language-nav a[href]:hover,
-.viewer .toolbar button:hover,
-.viewer .toolbar a[href]:hover {
-  color: inherit !important;
-  text-decoration: underline !important;
-  text-underline-offset: 5px !important;
+/* Pointer hover is enabled only where a real hover pointer exists. */
+@media (hover: hover) and (pointer: fine) {
+  .switch a[href]:hover,
+  .site-navigation-header a[href]:hover,
+  .ohl-detour-nav a[href]:hover,
+  .ohl-books-nav a[href]:hover,
+  .months-nav a[href]:hover,
+  .language-nav a[href]:hover,
+  .viewer .toolbar button:hover,
+  .viewer .toolbar a[href]:hover {
+    color: inherit !important;
+    text-decoration: underline !important;
+    text-underline-offset: 5px !important;
+  }
 }
 
 /* The selected language stays underlined. */
