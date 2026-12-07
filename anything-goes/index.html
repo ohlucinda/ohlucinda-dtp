@@ -334,6 +334,17 @@ html[lang="en"] body{font-family:"adobe-caslon-pro"}
 html[lang="ja"] :lang(en),html[lang="en"] :lang(en){font-family:"adobe-caslon-pro"}
 html[lang="ja"] :lang(ja),html[lang="en"] :lang(ja){font-family:"Hiragino Mincho ProN"}
 </style>  <link rel="stylesheet" href="/assets/navigation-interaction.css">
+<style id="anything-goes-nav-link-decoration">
+/* Listing navigation only: links are plain by default; the selected language
+   keeps its underline via .selected, and a link underlines only on hover. */
+.ohl-detour-nav a[href] {
+  text-decoration: none !important;
+}
+.ohl-detour-nav a[href]:hover {
+  text-decoration: underline !important;
+  text-underline-offset: 5px !important;
+}
+</style>
 </head><body>
 <div class="shell">
  <nav class="ohl-detour-nav" aria-label="サイトナビゲーション"><div class="ohl-language-group"><span class="selected" lang="en">Japanese</span><span class="lang-separator">/</span><a href="/anything-goes/en/" lang="en">English</a></div><a class="home-return" href="/?lang=ja" lang="en">HOME</a></nav>
