@@ -220,3 +220,13 @@ html[lang] .post-nav [lang="en"] {
 @media(max-width:560px){
   .viewer .toolbar .langs{gap:6px!important}
 }
+
+
+/* Keep the language group and the HOME/back-link spacing separate. */
+.site-navigation-header .nav,
+.site-navigation-header .nav-right,
+.site-navigation-header .topright{gap:0!important}
+.site-navigation-header .ohl-language-group{display:flex!important;align-items:center!important;gap:9px!important}
+@media(max-width:560px){
+  .site-navigation-header .ohl-language-group{gap:6px!important}
+}
