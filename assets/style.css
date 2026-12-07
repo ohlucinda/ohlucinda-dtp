@@ -11,7 +11,7 @@ body {
 
   color: #111;
   font-size: 18px;
-  font-family: "Hiragino Mincho ProN","Hiragino Mincho ProN";
+  font-family: "Hiragino Mincho ProN";
 
   background: white;
 
@@ -295,7 +295,7 @@ details div {
 
   text-align: center;
 
-  font-family: "Hiragino Mincho ProN","Hiragino Mincho ProN";
+  font-family: "Hiragino Mincho ProN";
 
   color: black;
 
@@ -476,4 +476,4 @@ and (orientation: landscape) {
 
 
 /* Preserve the site's dedicated wordmark typeface. Text elsewhere follows its page- and language-specific font rules. */
-body .site-wordmark:not(script):not(style):not(svg):not(audio):not(video):not(canvas):not(img){font-family:'jimbo-std-expanded',"Hiragino Mincho ProN"}
+body .site-wordmark:not(script):not(style):not(svg):not(audio):not(video):not(canvas):not(img){font-family:"Hiragino Mincho ProN"}
