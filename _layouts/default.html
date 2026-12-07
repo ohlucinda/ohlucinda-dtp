@@ -44,7 +44,11 @@ OHLUCINDA
   
 
   
-<style id="ohl-approved-language-fonts">:lang(ja):not(.site-wordmark){font-family:"Hiragino Mincho ProN"!important}:lang(en):not(.site-wordmark){font-family:"adobe-caslon-pro"!important}</style></head>
+<style id="ohl-approved-language-fonts">
+html[lang="ja"] body,html[lang="ja"] body :lang(ja){font-family:"Hiragino Mincho ProN"}
+html[lang="ja"] body :lang(en),html[lang="en"] body,html[lang="en"] body :lang(en){font-family:"adobe-caslon-pro"}
+html[lang="en"] body :lang(ja){font-family:"Hiragino Mincho ProN"}
+</style></head>
 
 <body>
 
