@@ -321,7 +321,11 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
  .top.site-navigation-header > .home.home-return{margin-left:12px!important}
 }
 </style>  <link rel="stylesheet" href="/assets/navigation-interaction.css">
-<style id="ohl-approved-language-fonts">html[lang="ja"] body{font-family:"Hiragino Mincho ProN"}html[lang="en"] body{font-family:"adobe-caslon-pro"}body :lang(ja):not(.site-wordmark){font-family:"Hiragino Mincho ProN"}body :lang(en):not(.site-wordmark){font-family:"adobe-caslon-pro"}.viewer #ja:lang(ja){font-family:"Hiragino Mincho ProN"!important}.viewer #en:lang(en),.viewer #back:lang(en),.viewer .viewer-home-return:lang(en){font-family:"adobe-caslon-pro"!important}</style></head><body>
+<style id="ohl-approved-language-fonts">
+/* Language-specific typefaces. Mixed-language runs follow their own lang attribute. */
+html[lang="ja"] body :lang(ja):not(.site-wordmark),html[lang="en"] body :lang(ja):not(.site-wordmark){font-family:"Hiragino Mincho ProN"}
+html[lang="ja"] body :lang(en):not(.site-wordmark),html[lang="en"] body :lang(en):not(.site-wordmark){font-family:"adobe-caslon-pro"}
+</style></head><body>
 <div class="shell">
  <header class="top site-unified-header site-navigation-header"><nav class="language-nav" aria-label="Language"><a href="/anything-goes/" lang="ja">日本語</a><span class="lang-separator" aria-hidden="true">/</span><span class="active-language" lang="en" aria-current="page">English</span></nav><a class="home home-return" href="/en/">HOME</a></header>
  <div class="heading"><div><h1>Anything Goes.</h1></div><div class="side">A place for the unexpected.</div></div>
