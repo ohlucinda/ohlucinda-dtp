@@ -587,3 +587,18 @@ html[lang] .post-nav [lang="en"] {
   .shell > header.top.site-navigation-header .language-nav{gap:6px!important}
   .shell > header.top.site-navigation-header > .home.home-return{margin-left:12px!important}
 }
+
+
+/* Bookmarks navigation uses the same centered 1190px content boundary
+   as Months, not the viewport edge. */
+.wrap > nav.site-unified-header.site-navigation-header{
+  position:absolute!important;
+  top:var(--ohl-nav-line-top)!important;
+  right:max(var(--ohl-nav-edge),calc((100vw - 1190px)/2 + var(--ohl-nav-edge)))!important;
+  left:auto!important;
+  transform:none!important;
+  width:auto!important;
+  height:21px!important;
+  padding:0!important;
+  margin:0!important;
+}
