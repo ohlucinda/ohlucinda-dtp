@@ -334,6 +334,13 @@ html[lang="en"] body{font-family:"adobe-caslon-pro"}
 html[lang="ja"] :lang(en),html[lang="en"] :lang(en){font-family:"adobe-caslon-pro"}
 html[lang="ja"] :lang(ja),html[lang="en"] :lang(ja){font-family:"Hiragino Mincho ProN"}
 </style>  <link rel="stylesheet" href="/assets/navigation-interaction.css">
+<style id="anything-goes-nav-link-decoration">
+/* Anything Goes listing only: links are plain unless hovered.
+   The selected language remains underlined through its .selected span. */
+nav.ohl-detour-nav a[href] {
+  text-decoration: none !important;
+}
+</style>
 </head><body>
 <div class="shell">
  <nav class="ohl-detour-nav" aria-label="Site navigation"><div class="ohl-language-group"><a href="/anything-goes/" lang="en">Japanese</a><span class="lang-separator">/</span><span class="selected" lang="en">English</span></div><a class="home-return" href="/en/" lang="en">HOME</a></nav>
