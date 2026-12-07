@@ -378,7 +378,7 @@ function show(l){
     bubblesCache[url].then(html=>{
       if(sequence===renderSequence&&['bubbles','sheets-memory','noa-no-koto-1','eating-color'].includes(currentWork))renderArtwork(html);
     }).catch(()=>{
-      if(sequence===renderSequence)renderArtwork('<!doctype html><html lang="ja"><meta charset="utf-8"><body style="padding:2rem;font:16px &quot;adobe-caslon-pro&quot;>作品を読み込めませんでした。ページを再読み込みしてください。</body></html>');
+      if(sequence===renderSequence)renderArtwork('<!doctype html><html lang="ja"><meta charset="utf-8"><body style="padding:2rem;font:16px &quot;Hiragino Mincho ProN&quot;">作品を読み込めませんでした。ページを再読み込みしてください。</body></html>');
     });
   }
 }
