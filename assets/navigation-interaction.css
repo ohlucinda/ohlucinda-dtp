@@ -101,7 +101,7 @@ html[lang] .toolbar [lang="en"] {
   height: 21px !important;
   min-height: 21px !important;
   margin: 0 !important;
-  padding: 0 var(--ohl-nav-edge) 0 0 !important;
+  padding: 0 max(var(--ohl-nav-edge), calc((100vw - 1190px) / 2 + var(--ohl-nav-edge))) 0 0 !important;
   display: flex !important;
   flex-flow: row nowrap !important;
   align-items: center !important;
@@ -125,7 +125,7 @@ html[lang] .toolbar [lang="en"] {
   max-width: none !important;
   height: 21px !important;
   min-height: 21px !important;
-  margin: 0 0 -3px !important;
+  margin: 0 !important;
   padding: 0 var(--ohl-nav-edge) 0 0 !important;
   display: flex !important;
   flex-flow: row nowrap !important;
