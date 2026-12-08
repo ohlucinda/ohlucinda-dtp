@@ -436,7 +436,6 @@ function switchWorkLanguage(l){
   ja.className=l==='ja'?'active':'inactive';
   en.className=l==='en'?'active':'inactive';
   syncUrl(true,l);
-  frame.src=articlePath(currentWork,l);
 }
 ja.addEventListener('click',()=>switchWorkLanguage('ja'));
 en.addEventListener('click',()=>switchWorkLanguage('en'));
