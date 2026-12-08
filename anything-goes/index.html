@@ -421,7 +421,7 @@ function workUrl(work,l){const url=new URL(location.href);if(work){url.searchPar
 function syncUrl(open,l){history.replaceState(history.state,'',workUrl(open?currentWork:null,l))}
 function openWork(l,updateUrl=true,work){currentWork=work;if(updateUrl)history.pushState({anythingGoesWork:true},'',workUrl(work,l));show(l);viewer.classList.add('open');viewer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
 function hideWork(){viewer.classList.remove('open');viewer.setAttribute('aria-hidden','true');document.body.style.overflow='';frame.src='about:blank'}
-function closeWork(){if(history.state&&history.state.anythingGoesWork){history.back()}else{hideWork();syncUrl(false,lang)}}
+function closeWork(){hideWork();history.replaceState({},'',workUrl(null,lang))}
 function restoreWorkFromUrl(){const params=new URLSearchParams(location.search);const work=params.get(workParam);if(['bubbles','sheets-memory','noa-no-koto-1','eating-color'].includes(work)){openWork(params.get(languageParam)==='en'?'en':'ja',false,work)}else{hideWork()}}
 const workCardIds=[['open-bubbles','bubbles'],['open-sheets','sheets-memory'],['open-noah','noa-no-koto-1'],['open-eating-color','eating-color']];
 workCardIds.forEach(([id,work])=>document.getElementById(id).addEventListener('click',event=>{
@@ -430,14 +430,14 @@ workCardIds.forEach(([id,work])=>document.getElementById(id).addEventListener('c
   openWork('ja',true,work);
 }));
 document.getElementById('back').addEventListener('click',closeWork);
-function switchWorkLanguage(event,l){
-  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-  event.preventDefault();
-  show(l);
+function switchWorkLanguage(l){
+  lang=l;
+  ja.className=l==='ja'?'active':'inactive';
+  en.className=l==='en'?'active':'inactive';
   syncUrl(true,l);
 }
-ja.addEventListener('click',event=>switchWorkLanguage(event,'ja'));
-en.addEventListener('click',event=>switchWorkLanguage(event,'en'));
+ja.addEventListener('click',()=>switchWorkLanguage('ja'));
+en.addEventListener('click',()=>switchWorkLanguage('en'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('open'))closeWork()});
 window.addEventListener('popstate',restoreWorkFromUrl);
 restoreWorkFromUrl();
