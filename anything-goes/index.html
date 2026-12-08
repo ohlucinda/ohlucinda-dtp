@@ -389,7 +389,7 @@ nav.ohl-detour-nav .ohl-language-group > a[href]{
  <main class="collection" aria-label="作品一覧"><a class="work" id="open-eating-color" href="/anything-goes/?work=eating-color&amp;work_lang=ja"><span class="art" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 01</span><span class="workname">色を食べる</span><span class="description">味ではなく、色を食べるということ。</span><span class="enter">作品を開く</span></span></a><a class="work" id="open-bubbles" href="/anything-goes/?work=bubbles&amp;work_lang=ja"><span class="art art-bubbles" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 02</span><span class="workname">泡の意味</span><span class="description">金魚と泡と、その意味を尋ねる誰か。</span><span class="enter">作品を開く</span></span></a><a class="work" id="open-sheets" href="/anything-goes/?work=sheets-memory&amp;work_lang=ja"><span class="art art-sheets" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 03</span><span class="workname">シーツの記憶</span><span class="description">大きくなってから思い出す、小さかったころの記憶。</span><span class="enter">作品を開く</span></span></a><a class="work" id="open-noah" href="/anything-goes/?work=noa-no-koto-1&amp;work_lang=ja"><span class="art art-noah" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 04</span><span class="workname">ノアのこと　一</span><span class="description">窓際の席と、二杯のコーヒー。</span><span class="enter">作品を開く</span></span></a></main>
  <footer class="foot"><span>Anything Goes</span><span>© OHLUCINDA</span></footer>
 </div>
-<section class="viewer" id="viewer" aria-label="作品ページ" aria-hidden="true"><div class="toolbar"><button id="back" lang="en">Anything Goes</button><div class="langs" aria-label="Language"><a id="ja" class="active" href="/anything-goes/awa-no-imi/" target="anything-goes-article" lang="en">Japanese</a><span class="lang-separator" aria-hidden="true">/</span><a id="en" class="inactive" href="/anything-goes/awa-no-imi/en/" target="anything-goes-article" lang="en">English</a></div><a class="viewer-home-return" href="https://ohlucinda.com/" lang="en">HOME</a></div><iframe id="frame" name="anything-goes-article" title="作品" sandbox="allow-same-origin"></iframe><footer class="viewer-footer">© OHLUCINDA</footer></section>
+<section class="viewer" id="viewer" aria-label="作品ページ" aria-hidden="true"><div class="toolbar"><button id="back" lang="en">Anything Goes</button><div class="langs" aria-label="Language"><button id="ja" class="active" type="button" lang="en">Japanese</button><span class="lang-separator" aria-hidden="true">/</span><button id="en" class="inactive" type="button" lang="en">English</button></div><a class="viewer-home-return" href="https://ohlucinda.com/" lang="en">HOME</a></div><iframe id="frame"  title="作品" sandbox="allow-same-origin"></iframe><footer class="viewer-footer">© OHLUCINDA</footer></section>
 <script>
 const viewer=document.getElementById('viewer');const frame=document.getElementById('frame');const ja=document.getElementById('ja');const en=document.getElementById('en');let lang='ja';let currentWork='bubbles';
 const workParam='work';const languageParam='work_lang';
@@ -431,10 +431,12 @@ workCardIds.forEach(([id,work])=>document.getElementById(id).addEventListener('c
 }));
 document.getElementById('back').addEventListener('click',closeWork);
 function switchWorkLanguage(l){
+  if(!viewer.classList.contains('open')||!currentWork)return;
   lang=l;
   ja.className=l==='ja'?'active':'inactive';
   en.className=l==='en'?'active':'inactive';
   syncUrl(true,l);
+  frame.src=articlePath(currentWork,l);
 }
 ja.addEventListener('click',()=>switchWorkLanguage('ja'));
 en.addEventListener('click',()=>switchWorkLanguage('en'));
