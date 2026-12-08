@@ -283,13 +283,16 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
 
 /* Viewer navigation: both controls share the HOME right edge. */
 /* The artwork viewer uses the same navigation line geometry as the HOME-based pages. */
-.viewer .toolbar{box-sizing:border-box!important;justify-content:flex-end!important;gap:0!important;
+.viewer .toolbar{position:relative!important;z-index:2!important;pointer-events:auto!important;box-sizing:border-box!important;justify-content:flex-end!important;gap:0!important;
  padding:30px max(var(--ohl-nav-edge), calc((100vw - 1190px)/2 + var(--ohl-nav-edge))) 23px var(--ohl-nav-edge)!important;
  height:calc(53px + var(--ohl-brand-height))!important;min-height:0!important;align-items:center!important}
 .viewer .toolbar .langs{display:flex!important;align-items:center!important;gap:9px!important}
+.viewer .toolbar .langs a{display:inline-block!important;color:#111!important;text-decoration:none!important;white-space:nowrap!important;cursor:pointer!important}
+.viewer .toolbar .langs a.active{text-decoration:underline!important;text-underline-offset:5px!important}
+.viewer .toolbar .langs a:hover{text-decoration:underline!important;text-underline-offset:5px!important}
 .viewer .toolbar #back{margin-left:0!important;margin-right:20px!important;padding-right:0!important;order:0!important;flex:0 0 auto!important;color:#111!important}
 .viewer .toolbar .langs{order:1!important;flex:0 0 auto!important}
-.viewer .toolbar .langs button,.viewer .toolbar .lang-separator,.viewer .toolbar #back{font:400 14px/1.5 'adobe-caslon-pro'!important;letter-spacing:.02em!important}
+.viewer .toolbar .langs button,.viewer .toolbar .langs a,.viewer .toolbar .lang-separator,.viewer .toolbar #back{font:400 14px/1.5 'adobe-caslon-pro'!important;letter-spacing:.02em!important}
 @media(max-width:560px){.viewer .toolbar .langs{gap:6px!important}.viewer .toolbar #back{margin-right:12px!important}}
 
 .viewer .toolbar .viewer-home-return{order:2!important;margin-left:20px!important;font:400 14px/1.5 'adobe-caslon-pro'!important;letter-spacing:.02em!important;text-decoration:none!important;white-space:nowrap!important;color:#111!important;flex:0 0 auto!important}
@@ -378,37 +381,33 @@ nav.ohl-detour-nav .ohl-language-group > a[href]{
   nav.ohl-detour-nav .ohl-language-group{gap:6px!important}
 }
 
-/* Explicitly keep the Anything Goes title and side caption identical in both languages. */
-.heading h1{font-size:36px}
-.heading .side{font-size:14px}
-@media(max-width:650px){.heading h1{font-size:31px}}
 </style>
 </head><body>
 <div class="shell">
  <nav class="ohl-detour-nav" aria-label="Site navigation"><div class="ohl-language-group"><a href="https://ohlucinda.com/anything-goes/" target="_self" lang="en">Japanese</a><span class="lang-separator">/</span><span class="selected" lang="en">English</span></div><a class="home-return" href="/en/" lang="en">HOME</a></nav>
- <div class="heading"><div><h1>Anything Goes.</h1></div><div class="side">A place for the unexpected.</div></div>
+ <div class="heading"><div><h1 lang="en">Anything Goes.</h1></div><div class="side" lang="en">A place for the unexpected.</div></div>
  <main class="collection" aria-label="Works"><a class="work" id="open-eating-color" href="/anything-goes/en/?work=eating-color&amp;work_lang=en"><span class="art" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 01</span><span class="workname">Eating Color</span><span class="description">Not the taste. The color itself.</span><span class="enter">Open work</span></span></a><a class="work" id="open-bubbles" href="/anything-goes/en/?work=bubbles&amp;work_lang=en"><span class="art art-bubbles" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 02</span><span class="workname">The Meaning of the Bubbles</span><span class="description">A goldfish, its bubbles, and someone who asks what they mean.</span><span class="enter">Open work</span></span></a><a class="work" id="open-sheets" href="/anything-goes/en/?work=sheets-memory&amp;work_lang=en"><span class="art art-sheets" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 03</span><span class="workname">The Memory of the Blanket</span><span class="description">A memory of being small, remembered after becoming enormous.</span><span class="enter">Open work</span></span></a><a class="work" id="open-noah" href="/anything-goes/en/?work=noa-no-koto-1&amp;work_lang=en"><span class="art art-noah" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 04</span><span class="workname">Good Morning, Noah</span><span class="description">An empty window seat and two cups of coffee.</span><span class="enter">Open work</span></span></a></main>
  <footer class="foot"><span>Anything Goes</span><span>© OHLUCINDA</span></footer>
 </div>
-<section class="viewer" id="viewer" aria-label="作品ページ" aria-hidden="true"><div class="toolbar"><button id="back" lang="en">Anything Goes</button><div class="langs" aria-label="Language"><button id="ja" class="active" lang="en">Japanese</button><span class="lang-separator" aria-hidden="true">/</span><button id="en" class="inactive" lang="en">English</button></div><a class="viewer-home-return" href="https://ohlucinda.com/en/" lang="en">HOME</a></div><iframe id="frame" title="作品" sandbox="allow-same-origin"></iframe><footer class="viewer-footer">© OHLUCINDA</footer></section>
+<section class="viewer" id="viewer" aria-label="作品ページ" aria-hidden="true"><div class="toolbar"><button id="back" lang="en">Anything Goes</button><div class="langs" aria-label="Language"><a id="ja" class="active" href="/anything-goes/awa-no-imi/" target="anything-goes-article" lang="en">Japanese</a><span class="lang-separator" aria-hidden="true">/</span><a id="en" class="inactive" href="/anything-goes/awa-no-imi/en/" target="anything-goes-article" lang="en">English</a></div><a class="viewer-home-return" href="https://ohlucinda.com/en/" lang="en">HOME</a></div><iframe id="frame" name="anything-goes-article" title="作品" sandbox="allow-same-origin"></iframe><footer class="viewer-footer">© OHLUCINDA</footer></section>
 <script>
 const viewer=document.getElementById('viewer');const frame=document.getElementById('frame');const ja=document.getElementById('ja');const en=document.getElementById('en');let lang='ja';let currentWork='bubbles';
 const workParam='work';const languageParam='work_lang';
-let renderSequence=0;
-const bubblesCache={};
-function renderArtwork(html){
-  // Update the existing iframe document without creating iframe navigation history.
-  const doc=frame.contentDocument;
-  if(!doc)throw new Error('Artwork frame unavailable');
-  doc.open();
-  doc.write(html);
-  doc.close();
+function articlePath(work,l){
+  return work==='eating-color'
+    ?(l==='ja'?'/anything-goes/iro-wo-taberu/':'/anything-goes/iro-wo-taberu/en/')
+    :work==='noa-no-koto-1'
+    ?(l==='ja'?'/anything-goes/noa-no-koto-1/':'/anything-goes/noa-no-koto-1/en/')
+    :work==='sheets-memory'
+    ?(l==='ja'?'/anything-goes/sheets-memory/':'/anything-goes/sheets-memory/en/')
+    :(l==='ja'?'/anything-goes/awa-no-imi/':'/anything-goes/awa-no-imi/en/');
 }
 function show(l){
   lang=l;
-  const sequence=++renderSequence;
   ja.className=l==='ja'?'active':'inactive';
   en.className=l==='en'?'active':'inactive';
+  ja.href=articlePath(currentWork,'ja');
+  en.href=articlePath(currentWork,'en');
   frame.title=currentWork==='bubbles'
     ?(l==='ja'?'泡の意味':'The Meaning of the Bubbles')
     :currentWork==='sheets-memory'
@@ -416,21 +415,11 @@ function show(l){
     :currentWork==='eating-color'
     ?(l==='ja'?'色を食べる':'Eating Color')
     :(l==='ja'?'ノアのこと　一':'Good Morning, Noah');
-  const url=currentWork==='eating-color'
-    ?(l==='ja'?'/anything-goes/iro-wo-taberu/':'/anything-goes/iro-wo-taberu/en/')
-    :currentWork==='noa-no-koto-1'
-    ?(l==='ja'?'/anything-goes/noa-no-koto-1/':'/anything-goes/noa-no-koto-1/en/')
-    :currentWork==='sheets-memory'
-    ?(l==='ja'?'/anything-goes/sheets-memory/':'/anything-goes/sheets-memory/en/')
-    :(l==='ja'?'/anything-goes/awa-no-imi/':'/anything-goes/awa-no-imi/en/');
-  // Navigate the existing artwork frame directly. The parent viewer stays open,
-  // while the iframe loads the selected language of the same currentWork.
-  if(sequence===renderSequence)frame.src=url;
 }
 function workUrl(work,l){const url=new URL(location.href);if(work){url.searchParams.set(workParam,work);url.searchParams.set(languageParam,l)}else{url.searchParams.delete(workParam);url.searchParams.delete(languageParam)}return url.pathname+url.search+url.hash}
 function syncUrl(open,l){history.replaceState(history.state,'',workUrl(open?currentWork:null,l))}
-function openWork(l,updateUrl=true,work){currentWork=work;if(updateUrl)history.pushState({anythingGoesWork:true},'',workUrl(work,l));show(l);viewer.classList.add('open');viewer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
-function hideWork(){++renderSequence;viewer.classList.remove('open');viewer.setAttribute('aria-hidden','true');document.body.style.overflow='';frame.src='about:blank'}
+function openWork(l,updateUrl=true,work){currentWork=work;if(updateUrl)history.pushState({anythingGoesWork:true},'',workUrl(work,l));show(l);frame.src=articlePath(currentWork,l);viewer.classList.add('open');viewer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function hideWork(){viewer.classList.remove('open');viewer.setAttribute('aria-hidden','true');document.body.style.overflow='';frame.src='about:blank'}
 function closeWork(){if(history.state&&history.state.anythingGoesWork){history.back()}else{hideWork();syncUrl(false,lang)}}
 function restoreWorkFromUrl(){const params=new URLSearchParams(location.search);const work=params.get(workParam);if(['bubbles','sheets-memory','noa-no-koto-1','eating-color'].includes(work)){openWork(params.get(languageParam)==='ja'?'ja':'en',false,work)}else{hideWork()}}
 const workCardIds=[['open-bubbles','bubbles'],['open-sheets','sheets-memory'],['open-noah','noa-no-koto-1'],['open-eating-color','eating-color']];
