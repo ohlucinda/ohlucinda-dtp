@@ -334,6 +334,13 @@ html[lang="en"] body{font-family:"adobe-caslon-pro"}
 html[lang="ja"] :lang(en),html[lang="en"] :lang(en){font-family:"adobe-caslon-pro"}
 html[lang="ja"] :lang(ja),html[lang="en"] :lang(ja){font-family:"Hiragino Mincho ProN"}
 </style>  <link rel="stylesheet" href="/assets/navigation-interaction.css">
+<style id="anything-goes-nav-default-decoration">
+/* Default links are plain; selected language and hover states are handled
+   by the shared navigation rules in navigation-interaction.css. */
+nav.ohl-detour-nav a[href] {
+  text-decoration: none !important;
+}
+</style>
 <style id="anything-goes-nav-language-stability">
 /* Keep both language labels metrically identical in either selected state.
    The nav geometry and its existing right/vertical anchors are unchanged. */
