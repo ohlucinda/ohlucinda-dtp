@@ -180,6 +180,12 @@ html[lang] .post-nav [lang="en"] {
   color:#999!important;
   pointer-events:none!important;
 }
+.months-nav .langs .unavailable{
+  color:#999!important;
+  pointer-events:none!important;
+  text-decoration:none!important;
+  cursor:default!important;
+}
 @media(max-width:560px){
   .site-navigation-header .nav,.site-navigation-header .nav-right,
   .site-navigation-header .topright,.site-navigation-header .language-nav,
