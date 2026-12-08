@@ -40,7 +40,7 @@ body > main{max-width:1150px;padding:25px clamp(22px,5vw,76px) 95px;line-height:
 .months-hub .recent-list time,.months-hub .month-entries time{white-space:nowrap;font:400 13px/1.5 'adobe-caslon-pro';color:#888}
 .months-hub .archive-panel .archive-list{border-top:1px solid #dedede}
 .months-hub .month-group{margin:0;border-bottom:1px solid #eee}
-.months-hub .month-group > summary{list-style:none;display:flex;align-items:baseline;justify-content:space-between;gap:16px;cursor:pointer;padding:16px 0;margin:0;font:400 19px/1.55 'adobe-caslon-pro'}
+.months-hub .month-group > summary{list-style:none;display:flex;align-items:baseline;justify-content:space-between;gap:16px;cursor:pointer;padding:16px 0;margin:0;font:400 16px/1.55 'adobe-caslon-pro'}
 .months-hub .month-group > summary::-webkit-details-marker{display:none}
 .months-hub .month-group > summary::before{content:none}
 .months-hub .month-group .month-meta{font:400 13px/1.5 'adobe-caslon-pro';color:#888;white-space:nowrap;display:flex;align-items:center;gap:10px}
