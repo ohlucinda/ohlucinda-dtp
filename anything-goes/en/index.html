@@ -406,8 +406,6 @@ function renderArtwork(html){
 }
 function show(l){
   lang=l;
-  // HOME targets belong to the selected HOME language, not the artwork's language.
-  // The shared language-context script maintains both listing and HOME return links.
   const sequence=++renderSequence;
   ja.className=l==='ja'?'active':'inactive';
   en.className=l==='en'?'active':'inactive';
@@ -418,32 +416,21 @@ function show(l){
     :currentWork==='eating-color'
     ?(l==='ja'?'色を食べる':'Eating Color')
     :(l==='ja'?'ノアのこと　一':'Good Morning, Noah');
-  {
-    const url=currentWork==='eating-color'
-      ?(l==='ja'?'/anything-goes/iro-wo-taberu/':'/anything-goes/iro-wo-taberu/en/')
-      :currentWork==='noa-no-koto-1'
-      ?(l==='ja'?'/anything-goes/noa-no-koto-1/':'/anything-goes/noa-no-koto-1/en/')
-      :currentWork==='sheets-memory'
-      ?(l==='ja'?'/anything-goes/sheets-memory/':'/anything-goes/sheets-memory/en/')
-      :(l==='ja'?'/anything-goes/awa-no-imi/':'/anything-goes/awa-no-imi/en/');
-    renderArtwork('<!doctype html><html lang="'+l+'"><meta charset="utf-8"><body style="margin:0;background:#fff8ed;color:#544331;font:16px "adobe-caslon-pro";padding:3rem">Loading artwork…</body></html>');
-    if(!bubblesCache[url]){
-      bubblesCache[url]=fetch(url).then(response=>{
-        if(!response.ok)throw new Error('Artwork unavailable: '+response.status);
-        return response.text();
-      }).catch(error=>{delete bubblesCache[url];throw error});
-    }
-    bubblesCache[url].then(html=>{
-      if(sequence===renderSequence&&['bubbles','sheets-memory','noa-no-koto-1','eating-color'].includes(currentWork))renderArtwork(html);
-    }).catch(()=>{
-      if(sequence===renderSequence)renderArtwork('<!doctype html><html lang="ja"><meta charset="utf-8"><body style="padding:2rem;font:16px ">作品を読み込めませんでした。ページを再読み込みしてください。</body></html>');
-    });
-  }
+  const url=currentWork==='eating-color'
+    ?(l==='ja'?'/anything-goes/iro-wo-taberu/':'/anything-goes/iro-wo-taberu/en/')
+    :currentWork==='noa-no-koto-1'
+    ?(l==='ja'?'/anything-goes/noa-no-koto-1/':'/anything-goes/noa-no-koto-1/en/')
+    :currentWork==='sheets-memory'
+    ?(l==='ja'?'/anything-goes/sheets-memory/':'/anything-goes/sheets-memory/en/')
+    :(l==='ja'?'/anything-goes/awa-no-imi/':'/anything-goes/awa-no-imi/en/');
+  // Navigate the existing artwork frame directly. The parent viewer stays open,
+  // while the iframe loads the selected language of the same currentWork.
+  if(sequence===renderSequence)frame.src=url;
 }
 function workUrl(work,l){const url=new URL(location.href);if(work){url.searchParams.set(workParam,work);url.searchParams.set(languageParam,l)}else{url.searchParams.delete(workParam);url.searchParams.delete(languageParam)}return url.pathname+url.search+url.hash}
 function syncUrl(open,l){history.replaceState(history.state,'',workUrl(open?currentWork:null,l))}
 function openWork(l,updateUrl=true,work){currentWork=work;if(updateUrl)history.pushState({anythingGoesWork:true},'',workUrl(work,l));show(l);viewer.classList.add('open');viewer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
-function hideWork(){++renderSequence;viewer.classList.remove('open');viewer.setAttribute('aria-hidden','true');document.body.style.overflow='';renderArtwork('<!doctype html><html><body></body></html>')}
+function hideWork(){++renderSequence;viewer.classList.remove('open');viewer.setAttribute('aria-hidden','true');document.body.style.overflow='';frame.src='about:blank'}
 function closeWork(){if(history.state&&history.state.anythingGoesWork){history.back()}else{hideWork();syncUrl(false,lang)}}
 function restoreWorkFromUrl(){const params=new URLSearchParams(location.search);const work=params.get(workParam);if(['bubbles','sheets-memory','noa-no-koto-1','eating-color'].includes(work)){openWork(params.get(languageParam)==='ja'?'ja':'en',false,work)}else{hideWork()}}
 const workCardIds=[['open-bubbles','bubbles'],['open-sheets','sheets-memory'],['open-noah','noa-no-koto-1'],['open-eating-color','eating-color']];
