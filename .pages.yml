@@ -54,6 +54,7 @@ content:
         type: rich-text
         options:
           format: markdown
+          path: images
           preserve:
             - { start: '{{', end: '}}' }
             - { start: '{%', end: '%}' }
