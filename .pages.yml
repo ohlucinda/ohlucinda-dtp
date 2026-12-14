@@ -50,11 +50,7 @@ content:
         type: string
         default: default
       - name: body
-        label: Article (visual + source)
-        type: rich-text
+        label: Article (source-preserving)
+        type: code
         options:
           format: markdown
-          path: images
-          preserve:
-            - { start: '{{', end: '}}' }
-            - { start: '{%', end: '%}' }
