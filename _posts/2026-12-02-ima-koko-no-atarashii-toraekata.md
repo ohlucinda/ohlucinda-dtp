@@ -1,5 +1,5 @@
 ---
-title: 「今ここ」の新しい捉え方
+title: 「今ここ」の捉え方
 date: 2026-12-02
 permalink: /ima-koko-no-atarashii-toraekata/
 layout: default
