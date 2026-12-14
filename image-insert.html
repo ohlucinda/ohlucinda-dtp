@@ -1,0 +1,57 @@
+---
+layout: default
+title: Journal Image Helper
+permalink: /image-insert/
+---
+<style>
+.image-helper{max-width:720px;margin:48px auto;padding:0 22px;color:#171717;font-family:inherit}
+.image-helper h1{font-size:24px;font-weight:500;margin:0 0 12px}
+.image-helper p{line-height:1.8;margin:0 0 22px}
+.image-helper label{display:block;font-size:14px;margin:18px 0 7px}
+.image-helper input,.image-helper select,.image-helper textarea{width:100%;border:1px solid #bbb;border-radius:0;background:#fff;color:#171717;padding:12px;font:inherit}
+.image-helper textarea{min-height:100px;resize:vertical}
+.image-helper button{margin-top:12px;border:1px solid #171717;background:#171717;color:#fff;padding:11px 20px;font:inherit;cursor:pointer}
+.image-helper button:focus-visible,.image-helper input:focus-visible,.image-helper select:focus-visible{outline:2px solid #171717;outline-offset:3px}
+.image-helper .hint{font-size:13px;color:#555}
+</style>
+<main class="image-helper">
+  <h1>Journal Image Helper</h1>
+  <p>先にPages CMSのMediaから画像を <code>images</code> フォルダへアップロードしてね。ここではファイル名から本文に貼る画像タグを作れるよ。</p>
+  <label for="image-name">画像ファイル名</label>
+  <input id="image-name" type="text" placeholder="例：garden.jpg" autocomplete="off">
+  <label for="image-size">表示サイズ</label>
+  <select id="image-size">
+    <option value="">指定なし（標準）</option>
+    <option value="50%">小（幅50%）</option>
+    <option value="75%">中（幅75%）</option>
+    <option value="100%">大（幅100%）</option>
+  </select>
+  <label for="image-code">本文に貼り付けるコード</label>
+  <textarea id="image-code" readonly spellcheck="false"></textarea>
+  <button id="copy-image-code" type="button">コードをコピー</button>
+  <p class="hint" id="copy-status" aria-live="polite">ファイル名を入力するとコードが表示されるよ。</p>
+</main>
+<script>
+(function(){
+  const name=document.getElementById('image-name');
+  const size=document.getElementById('image-size');
+  const code=document.getElementById('image-code');
+  const status=document.getElementById('copy-status');
+  function update(){
+    const file=name.value.trim().replace(/^\/+|^images\//,'');
+    if(!file){code.value='';status.textContent='ファイル名を入力するとコードが表示されるよ。';return;}
+    const width=size.value;
+    const style=width?' style="width:'+width+'; height:auto;"':'';
+    code.value='<img src="{{ \'/images/'+file+'\' | relative_url }}" alt=""'+style+'>';
+    status.textContent='このコードをコピーして、ジャーナル本文の好きな位置に貼り付けてね。';
+  }
+  name.addEventListener('input',update);
+  size.addEventListener('change',update);
+  document.getElementById('copy-image-code').addEventListener('click',async function(){
+    if(!code.value){status.textContent='先に画像ファイル名を入力してね。';return;}
+    try{await navigator.clipboard.writeText(code.value);status.textContent='コピーしたよ。本文に貼り付けてね。';}
+    catch(e){code.focus();code.select();status.textContent='コードを選択したよ。コピーしてね。';}
+  });
+  update();
+})();
+</script>
