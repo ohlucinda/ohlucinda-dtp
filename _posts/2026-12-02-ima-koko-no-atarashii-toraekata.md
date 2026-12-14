@@ -31,3 +31,5 @@ layout: default
 どれも自分の中にある。
 
 それでいい。
+
+<img src="{{ '/images/ima-koko.jpg' | relative_url }}" alt="">
