@@ -172,9 +172,6 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
     radial-gradient(ellipse 76% 65% at 95% 86%,#e2d9b2 0%,#a49b79 19%,transparent 74%),
     linear-gradient(145deg,#39505f,#12161b 48%,#343532);
 }
-.viewer .toolbar .langs #en:disabled{
-  color:#aaa!important;cursor:default;pointer-events:none;text-decoration:none!important;
-}
 /* Match language navigation across OHLUCINDA pages. */
 .toolbar{padding:8px var(--home-navigation-edge);align-items:center}
 .toolbar .langs{display:flex;align-items:center;gap:9px}
@@ -403,7 +400,7 @@ nav.ohl-detour-nav .ohl-language-group > a[href]{
 const viewer=document.getElementById('viewer');const frame=document.getElementById('frame');const ja=document.getElementById('ja');const en=document.getElementById('en');let lang='ja';let currentWork='bubbles';
 const workParam='work';const languageParam='work_lang';
 function articlePath(work,l){
-  if(work==='kurihara-kingyo')return '/anything-goes/kurihara-kingyo/';
+  if(work==='kurihara-kingyo')return l==='ja'?'/anything-goes/kurihara-kingyo/':'/anything-goes/kurihara-kingyo/en/';
   return work==='eating-color'
     ?(l==='ja'?'/anything-goes/iro-wo-taberu/':'/anything-goes/iro-wo-taberu/en/')
     :work==='noa-no-koto-1'
@@ -413,12 +410,10 @@ function articlePath(work,l){
     :(l==='ja'?'/anything-goes/awa-no-imi/':'/anything-goes/awa-no-imi/en/');
 }
 function show(l){
-  en.disabled=currentWork==='kurihara-kingyo';
-  if(en.disabled && l!=='ja'){l='ja';syncUrl(true,l)}
   lang=l;
   ja.className=l==='ja'?'active':'inactive';
   en.className=l==='en'?'active':'inactive';
-  frame.title=currentWork==='kurihara-kingyo'?'栗原金魚とひめ'
+  frame.title=currentWork==='kurihara-kingyo'?(l==='ja'?'栗原金魚とひめ':'Kurihara Kingyo and Hime')
     :currentWork==='bubbles'
     ?(l==='ja'?'泡の意味':'The Meaning of the Bubbles')
     :currentWork==='sheets-memory'
@@ -443,11 +438,8 @@ workCardIds.forEach(([id,work])=>document.getElementById(id).addEventListener('c
 document.getElementById('back').addEventListener('click',closeWork);
 function switchWorkLanguage(l){
   if(!viewer.classList.contains('open')||!currentWork)return;
-  lang=l;
-  ja.className=l==='ja'?'active':'inactive';
-  en.className=l==='en'?'active':'inactive';
   syncUrl(true,l);
-  frame.src=articlePath(currentWork,l);
+  show(l);
 }
 ja.addEventListener('click',()=>switchWorkLanguage('ja'));
 en.addEventListener('click',()=>switchWorkLanguage('en'));
