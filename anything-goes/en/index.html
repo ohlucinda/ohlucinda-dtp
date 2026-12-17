@@ -166,6 +166,12 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--in
 .art-bubbles{background:radial-gradient(circle at 20% 34%,rgba(255,246,174,.82) 0 15%,transparent 43%),linear-gradient(145deg,#fff1a9 0%,#f8cf68 48%,#e99142 100%)}.art-bubbles:before{content:"";position:absolute;inset:15% 25%;border-radius:50%;border:2px solid rgba(255,255,255,.6);box-shadow:38px -18px 0 -12px rgba(255,255,255,.5),-32px 35px 0 -15px rgba(255,255,255,.5)}
 /* A quiet window of morning light for Good Morning, Noah. CSS only. */
 .art-noah{background:radial-gradient(ellipse 70% 100% at 20% 24%,#fcf8ee 0%,#ece7db 54%,transparent 95%),linear-gradient(150deg,#e9e4dc 0%,#c2beb4 57%,#77756d 100%)}
+.art-kingyo{
+  background:
+    radial-gradient(ellipse 78% 70% at 6% 18%,#c2d5de 0%,#809ba9 20%,transparent 77%),
+    radial-gradient(ellipse 76% 65% at 95% 86%,#e2d9b2 0%,#a49b79 19%,transparent 74%),
+    linear-gradient(145deg,#39505f,#12161b 48%,#343532);
+}
 /* Match language navigation across OHLUCINDA pages. */
 .toolbar{padding:8px var(--home-navigation-edge);align-items:center}
 .toolbar .langs{display:flex;align-items:center;gap:9px}
@@ -386,7 +392,7 @@ nav.ohl-detour-nav .ohl-language-group > a[href]{
 <div class="shell">
  <nav class="ohl-detour-nav" aria-label="Site navigation"><div class="ohl-language-group"><a href="https://ohlucinda.com/anything-goes/" target="_self" lang="en">Japanese</a><span class="lang-separator">/</span><span class="selected" lang="en">English</span></div><a class="home-return" href="/en/" lang="en">HOME</a></nav>
  <div class="heading"><div><h1 lang="en">Anything Goes.</h1></div><div class="side" lang="en">A place for the unexpected.</div></div>
- <main class="collection" aria-label="Works"><a class="work" id="open-eating-color" href="/anything-goes/en/?work=eating-color&amp;work_lang=en"><span class="art" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 01</span><span class="workname">Eating Color</span><span class="description">Not the taste. The color itself.</span><span class="enter">Open work</span></span></a><a class="work" id="open-bubbles" href="/anything-goes/en/?work=bubbles&amp;work_lang=en"><span class="art art-bubbles" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 02</span><span class="workname">The Meaning of the Bubbles</span><span class="description">A goldfish, its bubbles, and someone who asks what they mean.</span><span class="enter">Open work</span></span></a><a class="work" id="open-sheets" href="/anything-goes/en/?work=sheets-memory&amp;work_lang=en"><span class="art art-sheets" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 03</span><span class="workname">The Memory of the Blanket</span><span class="description">A memory of being small, remembered after becoming enormous.</span><span class="enter">Open work</span></span></a><a class="work" id="open-noah" href="/anything-goes/en/?work=noa-no-koto-1&amp;work_lang=en"><span class="art art-noah" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 04</span><span class="workname">Good Morning, Noah</span><span class="description">An empty window seat and two cups of coffee.</span><span class="enter">Open work</span></span></a></main>
+ <main class="collection" aria-label="Works"><a class="work" id="open-eating-color" href="/anything-goes/en/?work=eating-color&amp;work_lang=en"><span class="art" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 01</span><span class="workname">Eating Color</span><span class="description">Not the taste. The color itself.</span><span class="enter">Open work</span></span></a><a class="work" id="open-bubbles" href="/anything-goes/en/?work=bubbles&amp;work_lang=en"><span class="art art-bubbles" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 02</span><span class="workname">The Meaning of the Bubbles</span><span class="description">A goldfish, its bubbles, and someone who asks what they mean.</span><span class="enter">Open work</span></span></a><a class="work" id="open-sheets" href="/anything-goes/en/?work=sheets-memory&amp;work_lang=en"><span class="art art-sheets" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 03</span><span class="workname">The Memory of the Blanket</span><span class="description">A memory of being small, remembered after becoming enormous.</span><span class="enter">Open work</span></span></a><a class="work" id="open-noah" href="/anything-goes/en/?work=noa-no-koto-1&amp;work_lang=en"><span class="art art-noah" aria-hidden="true"></span><span class="work-detail"><span class="edition">Words · 04</span><span class="workname">Good Morning, Noah</span><span class="description">An empty window seat and two cups of coffee.</span><span class="enter">Open work</span></span></a><a class="work" id="open-kingyo" href="/anything-goes/en/?work=kurihara-kingyo&amp;work_lang=en"><span class="art art-kingyo" aria-hidden="true"></span><span class="work-detail"><span class="edition" lang="en">Words · 05</span><span class="workname">Kurihara Kingyo and Hime</span><span class="description">It’s a reading. They’re lyrics.</span><span class="enter">Open work</span></span></a></main>
  <footer class="foot"><span>Anything Goes</span><span>© OHLUCINDA</span></footer>
 </div>
 <section class="viewer" id="viewer" aria-label="作品ページ" aria-hidden="true"><div class="toolbar"><button id="back" lang="en">Anything Goes</button><div class="langs" aria-label="Language"><button id="ja" class="active" type="button" lang="en">Japanese</button><span class="lang-separator" aria-hidden="true">/</span><button id="en" class="inactive" type="button" lang="en">English</button></div><a class="viewer-home-return" href="https://ohlucinda.com/en/" lang="en">HOME</a></div><iframe id="frame" title="作品" sandbox="allow-same-origin"></iframe><footer class="viewer-footer">© OHLUCINDA</footer></section>
@@ -394,6 +400,7 @@ nav.ohl-detour-nav .ohl-language-group > a[href]{
 const viewer=document.getElementById('viewer');const frame=document.getElementById('frame');const ja=document.getElementById('ja');const en=document.getElementById('en');let lang='ja';let currentWork='bubbles';
 const workParam='work';const languageParam='work_lang';
 function articlePath(work,l){
+  if(work==='kurihara-kingyo')return l==='ja'?'/anything-goes/kurihara-kingyo/':'/anything-goes/kurihara-kingyo/en/';
   return work==='eating-color'
     ?(l==='ja'?'/anything-goes/iro-wo-taberu/':'/anything-goes/iro-wo-taberu/en/')
     :work==='noa-no-koto-1'
@@ -406,7 +413,8 @@ function show(l){
   lang=l;
   ja.className=l==='ja'?'active':'inactive';
   en.className=l==='en'?'active':'inactive';
-  frame.title=currentWork==='bubbles'
+  frame.title=currentWork==='kurihara-kingyo'?(l==='ja'?'栗原金魚とひめ':'Kurihara Kingyo and Hime')
+    :currentWork==='bubbles'
     ?(l==='ja'?'泡の意味':'The Meaning of the Bubbles')
     :currentWork==='sheets-memory'
     ?(l==='ja'?'シーツの記憶':'The Memory of the Blanket')
@@ -420,8 +428,8 @@ function syncUrl(open,l){history.replaceState(history.state,'',workUrl(open?curr
 function openWork(l,updateUrl=true,work){currentWork=work;if(updateUrl)history.pushState({anythingGoesWork:true},'',workUrl(work,l));show(l);viewer.classList.add('open');viewer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
 function hideWork(){viewer.classList.remove('open');viewer.setAttribute('aria-hidden','true');document.body.style.overflow='';frame.src='about:blank'}
 function closeWork(){hideWork();history.replaceState({},'',workUrl(null,lang))}
-function restoreWorkFromUrl(){const params=new URLSearchParams(location.search);const work=params.get(workParam);if(['bubbles','sheets-memory','noa-no-koto-1','eating-color'].includes(work)){openWork(params.get(languageParam)==='ja'?'ja':'en',false,work)}else{hideWork()}}
-const workCardIds=[['open-bubbles','bubbles'],['open-sheets','sheets-memory'],['open-noah','noa-no-koto-1'],['open-eating-color','eating-color']];
+function restoreWorkFromUrl(){const params=new URLSearchParams(location.search);const work=params.get(workParam);if(['bubbles','sheets-memory','noa-no-koto-1','eating-color','kurihara-kingyo'].includes(work)){openWork(params.get(languageParam)==='ja'?'ja':'en',false,work)}else{hideWork()}}
+const workCardIds=[['open-bubbles','bubbles'],['open-sheets','sheets-memory'],['open-noah','noa-no-koto-1'],['open-eating-color','eating-color'],['open-kingyo','kurihara-kingyo']];
 workCardIds.forEach(([id,work])=>document.getElementById(id).addEventListener('click',event=>{
   if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
@@ -430,11 +438,8 @@ workCardIds.forEach(([id,work])=>document.getElementById(id).addEventListener('c
 document.getElementById('back').addEventListener('click',closeWork);
 function switchWorkLanguage(l){
   if(!viewer.classList.contains('open')||!currentWork)return;
-  lang=l;
-  ja.className=l==='ja'?'active':'inactive';
-  en.className=l==='en'?'active':'inactive';
   syncUrl(true,l);
-  frame.src=articlePath(currentWork,l);
+  show(l);
 }
 ja.addEventListener('click',()=>switchWorkLanguage('ja'));
 en.addEventListener('click',()=>switchWorkLanguage('en'));
