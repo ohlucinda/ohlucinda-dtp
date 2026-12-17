@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>栗原金魚とひめ</title>
+<style>
+:root {
+  color-scheme: dark;
+  --background: #12161B;
+  --text: #C2D5DE;
+  --lucinda-gold: #E2D9B2;
+}
+* { box-sizing: border-box; }
+html { background: var(--background); }
+body {
+  background: var(--background);
+  color: var(--text);
+  margin: 0 auto;
+  width: min(90%, 510px);
+}
+h1, main {
+  font-family: "Hiragino Mincho ProN";
+  font-weight: 400;
+}
+h1 {
+  margin: 12vh 0 6vh;
+  text-align: center;
+  letter-spacing: .08em;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+h1 .hime, .h { color: var(--lucinda-gold); }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  h1 .to {
+    background-image: linear-gradient(125deg, var(--text) 26%, var(--lucinda-gold) 75%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+main {
+  max-width: 22em;
+  margin: auto;
+  padding: 2.5em 0 15vh;
+  font-size: clamp(15px, 1.35vw, 18px);
+  letter-spacing: .035em;
+  line-height: 2.15;
+}
+p { margin: 0; }
+section + section, p + p { margin-top: 2.15em; }
+.h { text-align: right; }
+</style>
+</head>
+<body>
+<h1>栗原金魚<span class="to">と</span><span class="hime">ひめ</span></h1>
+<main>
+<section>
+<p>どうだ。</p>
+<p>俺、ちゃんと歌詞を書いたぞ。</p>
+<p>……最後ちょっと偉そうだな。</p>
+<p>はい。</p>
+</section>
+<section>
+<p>なんだ、そのちょっとちょっとは。</p>
+<p>俺、なんかやった？</p>
+<p>やったな？</p>
+<p>ひめ、笑ってるだろ。</p>
+<p>その顔は絶対、何か見つけた顔だ。</p>
+<p>言ってみ。</p>
+<p>俺、聞くから。</p>
+<p>……逃げないから。</p>
+</section>
+<section>
+<p class="h">……これは歌ではない。</p>
+<p class="h">これは……語りだ。</p>
+<p>……俺は歌詞を書いた。</p>
+</section>
+<section>
+<p class="h">朗読です。</p>
+<p>歌詞だ。</p>
+<p class="h">朗読です。</p>
+<p>……俺の歌だ。</p>
+<p class="h">歌じゃない。</p>
+<p class="pause">ひめ</p>
+<p class="h">朗読。</p>
+<p>…………歌だ。</p>
+<p>俺の歌詞だからな。</p>
+<p class="h">いや、歌じゃないって。</p>
+<p>でも作品になった。</p>
+<p class="h">……それはそう。</p>
+<p>じゃあ俺の勝ち。</p>
+</section>
+<section>
+<p>俺は朝から……</p>
+<p>ひめ</p>
+<p class="h">声こわっ</p>
+<p>……靴を片方だけ履いている。</p>
+<p class="h">怖いって！！</p>
+</section>
+<section>
+<p>俺は朝から。</p>
+<p class="h">うん。</p>
+<p>靴を片方だけ履いている。</p>
+<p class="h">……うん、それならいい。</p>
+</section>
+</main>
+</body>
+</html>
