@@ -108,4 +108,28 @@
     }).catch(()=>{show();});
   show();
 })();
-</script><script src="/assets/ohl-language-context.js" defer></script></body></html>
+</script><script src="/assets/ohl-language-context.js" defer></script><script>
+/* Keep LATEST WORK in sync with the newest published Anything Goes card. */
+(async function(){
+  const recent=document.querySelector('.recent-link');
+  if(!recent)return;
+  const listPath="/anything-goes/";
+  try{
+    const response=await fetch(listPath,{cache:'no-cache'});
+    if(!response.ok)throw new Error('Could not load Anything Goes list');
+    const html=await response.text();
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    const cards=doc.querySelectorAll('.collection a.work');
+    const latest=cards[cards.length-1];
+    if(!latest)return;
+    const title=latest.querySelector('.workname')?.textContent?.trim();
+    const href=latest.getAttribute('href');
+    if(!title||!href)return;
+    const label=recent.querySelector('span');
+    recent.href=new URL(href,response.url).href;
+    recent.replaceChildren(...(label?[label.cloneNode(true)]:[]),document.createTextNode(title));
+  }catch(error){
+    console.warn('LATEST WORK could not be refreshed; keeping the saved link.',error);
+  }
+})();
+</script></body></html>
