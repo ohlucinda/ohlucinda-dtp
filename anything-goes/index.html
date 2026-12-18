@@ -393,7 +393,8 @@ nav.ohl-detour-nav .ohl-language-group > a[href]{
 /* Align only the Words labels across language versions; navigation and artwork stay untouched. */
 @media(min-width:651px){
   .work{position:relative}
-  .work-detail{padding-top:31px}
+  .work-detail{position:static}
+  .work-detail::before{content:"";display:block;height:14px;flex:0 0 14px}
   .work-detail .edition{
     position:absolute;
     top:36px;
@@ -406,7 +407,8 @@ nav.ohl-detour-nav .ohl-language-group > a[href]{
   }
 }
 @media(max-width:650px){
-  .work-detail{padding-top:0}
+  .work-detail{position:static}
+  .work-detail::before{display:none}
   .work-detail .edition{
     position:static;
     font-family:'adobe-caslon-pro'!important;
