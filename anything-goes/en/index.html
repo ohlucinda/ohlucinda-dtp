@@ -388,6 +388,34 @@ nav.ohl-detour-nav .ohl-language-group > a[href]{
 }
 
 </style>
+
+<style id="anything-goes-edition-alignment">
+/* Align only the Words labels across language versions; navigation and artwork stay untouched. */
+@media(min-width:651px){
+  .work{position:relative}
+  .work-detail{padding-top:31px}
+  .work-detail .edition{
+    position:absolute;
+    top:36px;
+    left:calc(40% + clamp(25px,5vw,65px));
+    margin:0;
+    font-family:'adobe-caslon-pro'!important;
+    font-size:12px!important;
+    line-height:18px!important;
+    letter-spacing:.09em!important;
+  }
+}
+@media(max-width:650px){
+  .work-detail{padding-top:0}
+  .work-detail .edition{
+    position:static;
+    font-family:'adobe-caslon-pro'!important;
+    font-size:12px!important;
+    line-height:18px!important;
+    letter-spacing:.09em!important;
+  }
+}
+</style>
 </head><body>
 <div class="shell">
  <nav class="ohl-detour-nav" aria-label="Site navigation"><div class="ohl-language-group"><a href="https://ohlucinda.com/anything-goes/" target="_self" lang="en">Japanese</a><span class="lang-separator">/</span><span class="selected" lang="en">English</span></div><a class="home-return" href="/en/" lang="en">HOME</a></nav>
