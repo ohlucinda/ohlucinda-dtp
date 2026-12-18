@@ -390,31 +390,17 @@ nav.ohl-detour-nav .ohl-language-group > a[href]{
 </style>
 
 <style id="anything-goes-edition-alignment">
-/* Align only the Words labels across language versions; navigation and artwork stay untouched. */
-@media(min-width:651px){
-  .work{position:relative}
-  .work-detail{position:static}
-  .work-detail::before{content:"";display:block;height:14px;flex:0 0 14px}
-  .work-detail .edition{
-    position:absolute;
-    top:36px;
-    left:calc(40% + clamp(25px,5vw,65px));
-    margin:0;
-    font-family:'adobe-caslon-pro'!important;
-    font-size:12px!important;
-    line-height:18px!important;
-    letter-spacing:.09em!important;
-  }
+/* Keep the same label position and typography while preserving the text group's rhythm. */
+.collection .work-detail .edition{
+  font-family:'adobe-caslon-pro'!important;
+  font-size:12px!important;
+  line-height:18px!important;
+  letter-spacing:.09em!important;
 }
-@media(max-width:650px){
-  .work-detail{position:static}
-  .work-detail::before{display:none}
-  .work-detail .edition{
-    position:static;
-    font-family:'adobe-caslon-pro'!important;
-    font-size:12px!important;
-    line-height:18px!important;
-    letter-spacing:.09em!important;
+@media(min-width:651px){
+  .collection .work-detail{
+    align-self:start;
+    padding-top:clamp(0px, calc(12vw - 90px), 42px);
   }
 }
 </style>
