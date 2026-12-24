@@ -132,4 +132,27 @@
     console.warn('LATEST WORK could not be refreshed; keeping the saved link.',error);
   }
 })();
-</script></body></html>
+</script>
+<script>
+/* LATEST DETOUR follows the first entry in Noah's published collection. */
+(async function(){
+  const recent=[...document.querySelectorAll('.recent-link')].find(a=>a.querySelector('span')?.textContent?.trim()==='LATEST DETOUR');
+  if(!recent)return;
+  try{
+    const response=await fetch('/detour/noah/',{cache:'no-cache'});
+    if(!response.ok)throw new Error('Could not load Noah detours');
+    const html=await response.text();
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    const latest=doc.querySelector('.listing article h3 a[href]');
+    const title=latest?.textContent?.trim();
+    const href=latest?.getAttribute('href');
+    if(!title||!href)return;
+    const label=recent.querySelector('span');
+    recent.href=new URL(href,response.url).href;
+    recent.replaceChildren(...(label?[label.cloneNode(true)]:[]),document.createTextNode(title));
+  }catch(error){
+    console.warn('LATEST DETOUR could not be refreshed; keeping the saved link.',error);
+  }
+})();
+</script>
+</body></html>
